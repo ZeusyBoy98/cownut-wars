@@ -1,8 +1,10 @@
 [gd_scene format=4 uid="uid://cfd26gcyyao8n"]
 
+[ext_resource type="PackedScene" uid="uid://c47e08c7ige7o" path="res://scenes/rhino.tscn" id="1_4xfga"]
 [ext_resource type="Texture2D" uid="uid://bvani8nfos2xl" path="res://assets/tiles/path.png" id="2_gldc4"]
 [ext_resource type="Texture2D" uid="uid://dhe6lqarjh0fa" path="res://assets/tiles/grass.png" id="2_paxxb"]
 [ext_resource type="Texture2D" uid="uid://dcb6xsiowji74" path="res://assets/tiles/wall.png" id="3_0cso3"]
+[ext_resource type="Script" uid="uid://bg7ilynktpc58" path="res://scripts/spawner.gd" id="5_2klcf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("2_paxxb")
@@ -42,6 +44,14 @@ tile_set = SubResource("TileSet_4xfga")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1513190743]
 curve = SubResource("Curve2D_gyys0")
+
+[node name="Rhino" parent="Path2D" unique_id=775176959 instance=ExtResource("1_4xfga")]
+rotation = 0.7853982
+
+[node name="Spawner" type="Node" parent="." unique_id=1000730916 node_paths=PackedStringArray("path")]
+script = ExtResource("5_2klcf")
+path = NodePath("../Path2D")
+rhinoScene = ExtResource("1_4xfga")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1632320307]
 

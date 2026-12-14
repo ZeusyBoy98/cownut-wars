@@ -5,4 +5,4 @@ extends Resource
 @export var shotRange: float = 3
 @export var fireRate: float = 1
 @export var cost: int = 100
-@export var project: PackedScene
+@export var bullet: PackedScene
