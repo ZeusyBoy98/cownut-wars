@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cwxus0vtccppw" path="res://scripts/resources/wave_section.gd" id="8_mlgqr"]
 [ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic.tres" id="9_be0no"]
 [ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="9_wslke"]
+[ext_resource type="Texture2D" uid="uid://bxydhxr2p7jsc" path="res://assets/rhinos/basic.png" id="11_mlgqr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("2_paxxb")
@@ -63,6 +64,7 @@ metadata/_custom_type_script = "uid://cfaw180ous54b"
 [sub_resource type="Resource" id="Resource_mlgqr"]
 script = ExtResource("9_wslke")
 sprinkles = 20
+texture = ExtResource("11_mlgqr")
 metadata/_custom_type_script = "uid://mbdrqnrg4ara"
 
 [sub_resource type="Resource" id="Resource_wslke"]
@@ -114,9 +116,21 @@ offset_bottom = 8.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Start" type="Button" parent="CanvasLayer/Shop/VBoxContainer" unique_id=491403364]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1546343257]
 layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Start" type="Button" parent="CanvasLayer/Shop/VBoxContainer/HBoxContainer" unique_id=491403364]
+layout_mode = 2
+focus_mode = 0
 text = "Start Wave"
+
+[node name="Speed" type="Button" parent="CanvasLayer/Shop/VBoxContainer/HBoxContainer" unique_id=811206636]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+text = "Double Speed"
 
 [node name="Wave" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1969199909]
 layout_mode = 2
@@ -138,4 +152,7 @@ horizontal_alignment = 1
 
 [node name="Knife" type="Button" parent="CanvasLayer/Shop/VBoxContainer" unique_id=411910501]
 layout_mode = 2
+focus_mode = 0
 text = "Knife"
+
+[connection signal="pressed" from="CanvasLayer/Shop/VBoxContainer/HBoxContainer/Speed" to="." method="_on_speed_pressed"]
