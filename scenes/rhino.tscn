@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c47e08c7ige7o"]
+
+[ext_resource type="Script" uid="uid://8q4erq1glwnl" path="res://scripts/rhino.gd" id="1_n4456"]
+[ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic.tres" id="2_gyys0"]
+[ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_vccfg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppb5k"]
+size = Vector2(64, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vccfg"]
+bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.38431373)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyys0"]
+bg_color = Color(0.8357183, 3.2247603e-06, 7.70092e-07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Rhino" type="PathFollow2D" unique_id=775176959]
+loop = false
+script = ExtResource("1_n4456")
+Level = ExtResource("2_gyys0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=244665002]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1888328053]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vccfg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1742187368]
+shape = SubResource("RectangleShape2D_ppb5k")
+
+[node name="Overlay" type="Node2D" parent="Area2D" unique_id=620938464]
+top_level = true
+
+[node name="HealthBar" type="ProgressBar" parent="Area2D/Overlay" unique_id=2052161429]
+offset_left = -79.0
+offset_top = -110.0
+offset_right = 79.0
+offset_bottom = -83.0
+theme_override_styles/background = SubResource("StyleBoxFlat_vccfg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gyys0")
+max_value = 1.0
+value = 1.0

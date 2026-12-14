@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dfimo4fsduhcw"]
+
+[ext_resource type="Script" uid="uid://c5fynmk5bjtm5" path="res://scripts/tower.gd" id="1_2x682"]
+[ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_ay4al"]
+
+[node name="Node2D" type="Node2D" unique_id=2087429554]
+script = ExtResource("1_2x682")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=621955901]
+texture = ExtResource("2_ay4al")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=298146324]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=477212350]
+
+[node name="Timer" type="Timer" parent="." unique_id=61589193]
