@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c5fynmk5bjtm5" path="res://scripts/tower.gd" id="1_2x682"]
 [ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_ay4al"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="2_qrbg1"]
+[ext_resource type="Resource" uid="uid://b8w8hf1vwl5fj" path="res://towers/knife/knife1.tres" id="3_jfguu"]
 
 [node name="Tower" type="Node2D" unique_id=2087429554]
 script = ExtResource("1_2x682")
+levels = Array[ExtResource("2_qrbg1")]([ExtResource("3_jfguu")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=621955901]
 texture = ExtResource("2_ay4al")

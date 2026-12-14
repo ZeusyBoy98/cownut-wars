@@ -13,7 +13,7 @@ func start() -> void:
 	if not spawning and not wave >= waves.size():
 		spawning = true
 		for section in waves[wave].sections:
-			for i in section.count:
+			for i in section.amount:
 				spawn(section.rhino)
 				await get_tree().create_timer(section.interval, false).timeout
 			await get_tree().create_timer(section.after, false).timeout

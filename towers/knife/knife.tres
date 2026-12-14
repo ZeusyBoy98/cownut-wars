@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://dlwvf33pkfcf1"]
+
+[ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="1_g3aya"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_yigol"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_inu8j"]
+[ext_resource type="Resource" uid="uid://b8w8hf1vwl5fj" path="res://towers/knife/knife1.tres" id="3_bey0k"]
+
+[resource]
+script = ExtResource("2_inu8j")
+name = "Knife"
+icon = ExtResource("1_g3aya")
+levels = Array[ExtResource("1_yigol")]([ExtResource("3_bey0k")])
+metadata/_custom_type_script = "uid://532q3af21pwj"

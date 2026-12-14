@@ -14,6 +14,8 @@ func _ready() -> void:
 	area.area_exited.connect(func(target): targets.erase(target))
 	timer.timeout.connect(shoot)
 	Level = levels[level]
+	if Level.texture:
+		$Sprite2D.texture = Level.texture
 	var circle = CircleShape2D.new()
 	circle.radius = 64 * Level.shotRange
 	collision.shape = circle
@@ -34,6 +36,7 @@ func shoot():
 	if target != null:
 		var bullet = Level.bullet.instantiate()
 		get_tree().current_scene.add_child(bullet)
+		bullet.get_node("Sprite2D").texture = Level.bulletTexture
 		bullet.global_position = $Marker2D.global_position
 		bullet.target = target
 		bullet.damage = Level.damage
