@@ -8,3 +8,4 @@ extends Resource
 @export var texture: Texture2D
 @export var bullet: PackedScene
 @export var bulletTexture: Texture2D
+@export var textureRotated: bool = false

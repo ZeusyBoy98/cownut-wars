@@ -8,6 +8,25 @@ var used = {}
 var current: Node2D = null
 
 func _ready() -> void:
+	$CanvasLayer/Shop/VBoxContainer/Wave.text = "Wave: " + str($Spawner.wave + 1)
+	$CanvasLayer/Shop/VBoxContainer/Sprinkles.text = "Sprinkles: " + str(Game.sprinkles)
+	$CanvasLayer/Shop/VBoxContainer/Lives.text = "Lives: " + str(Game.lives)
+	
+	$Spawner.wave_end.connect(
+		func():
+			$CanvasLayer/Shop/VBoxContainer/Wave.text = "Wave: " + str($Spawner.wave + 1)
+	)
+	
+	Game.change_sprinkles.connect(
+		func(amount):
+			$CanvasLayer/Shop/VBoxContainer/Sprinkles.text = "Sprinkles: " + str(amount)
+	)
+	
+	Game.change_lives.connect(
+		func(amount):
+			$CanvasLayer/Shop/VBoxContainer/Lives.text = "Lives: " + str(amount)
+	)
+	
 	$CanvasLayer/Shop/VBoxContainer/Start.pressed.connect($Spawner.start)
 	
 	$CanvasLayer/Shop/VBoxContainer/Knife.pressed.connect(start_placement.bind(preload("res://towers/knife/knife.tres")))
@@ -19,6 +38,7 @@ func start_placement(type: TowerType) -> void:
 	current.levels = type.levels
 	current.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(current)
+	current.showRange = true
 
 func _process(_delta: float) -> void:
 	if current != null:
@@ -38,6 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if can_place(cell) and Game.sprinkles >= cost:
 				Game.sprinkles -= cost
 				current.modulate = Color.WHITE
+				current.showRange = false
 				current.process_mode = Node.PROCESS_MODE_INHERIT
 				used[cell] = current
 				current = null

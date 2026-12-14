@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_y25gk"]
 
 [node name="Bullet" type="Node2D" unique_id=1435902206]
+scale = Vector2(4, 4)
 script = ExtResource("1_mkf8s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2044027886]

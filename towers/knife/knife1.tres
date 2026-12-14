@@ -1,11 +1,15 @@
 [gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://b8w8hf1vwl5fj"]
 
-[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_w4tlm"]
-[ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_1ituo"]
-[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="3_5mkxb"]
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_q8m6o"]
+[ext_resource type="Texture2D" uid="uid://bxemid763odrs" path="res://assets/bullets/knife/knife1.png" id="2_q8m6o"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="3_nq17q"]
+[ext_resource type="Texture2D" uid="uid://b1f20y0pji2tr" path="res://assets/towers/knife.png" id="4_nphms"]
 
 [resource]
-script = ExtResource("3_5mkxb")
-bullet = ExtResource("1_w4tlm")
-bulletTexture = ExtResource("2_1ituo")
+script = ExtResource("3_nq17q")
+shotRange = 1.5
+texture = ExtResource("4_nphms")
+bullet = ExtResource("1_q8m6o")
+bulletTexture = ExtResource("2_q8m6o")
+textureRotated = true
 metadata/_custom_type_script = "uid://dlqekgk6m2ufk"
