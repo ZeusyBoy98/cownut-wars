@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("3_mppol")
-damage = 250.0
+damage = 200.0
 shotRange = 7.5
 fireRate = 0.5
 cost = 500

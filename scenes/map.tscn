@@ -14,9 +14,19 @@
 [ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="7_blm8a"]
 [ext_resource type="Resource" uid="uid://c4dya301huwl" path="res://synergies/knivesout.tres" id="7_p7tei"]
 [ext_resource type="Script" uid="uid://cwxus0vtccppw" path="res://scripts/resources/wave_section.gd" id="8_mlgqr"]
-[ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic.tres" id="9_be0no"]
-[ext_resource type="Resource" uid="uid://c7nv8hdfocqle" path="res://rhinos/runner.tres" id="12_wslke"]
-[ext_resource type="Resource" uid="uid://cwocgn84cxnii" path="res://rhinos/pistol.tres" id="17_c70he"]
+[ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic/basic.tres" id="9_be0no"]
+[ext_resource type="Resource" uid="uid://c7nv8hdfocqle" path="res://rhinos/runner/runner.tres" id="12_wslke"]
+[ext_resource type="Resource" uid="uid://cwocgn84cxnii" path="res://rhinos/pistol/pistol.tres" id="17_c70he"]
+[ext_resource type="Resource" uid="uid://bfj172uyt8f7n" path="res://rhinos/jacked/jacked.tres" id="17_mkblt"]
+[ext_resource type="Resource" uid="uid://c062ahtsoa7fv" path="res://rhinos/basic/blue.tres" id="18_2cfcp"]
+[ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="18_4o3w1"]
+[ext_resource type="Resource" uid="uid://dr6w37fvpyau1" path="res://rhinos/basic/gold.tres" id="18_mo32q"]
+[ext_resource type="Texture2D" uid="uid://q3twgtd8t2ng" path="res://assets/rhinos/jacked/jacked.png" id="19_6ek7f"]
+[ext_resource type="Resource" uid="uid://nv3g2uyjjrdr" path="res://rhinos/basic/pink.tres" id="19_y2ir2"]
+[ext_resource type="Texture2D" uid="uid://ddnp3vheu2utb" path="res://assets/rhinos/runner/runner.png" id="20_4qxv8"]
+[ext_resource type="Resource" uid="uid://cu58irwv58pye" path="res://rhinos/basic/red.tres" id="20_5u2yt"]
+[ext_resource type="Resource" uid="uid://b8v3tvv8yvvba" path="res://rhinos/basic/white.tres" id="21_30iet"]
+[ext_resource type="Resource" uid="uid://dgpltc5wpi8s4" path="res://rhinos/basic/black.tres" id="22_mkblt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("2_paxxb")
@@ -48,7 +58,7 @@ point_count = 17
 script = ExtResource("8_mlgqr")
 rhino = ExtResource("9_be0no")
 amount = 5
-interval = 2.0
+interval = 3.0
 metadata/_custom_type_script = "uid://cwxus0vtccppw"
 
 [sub_resource type="Resource" id="Resource_2lpho"]
@@ -60,6 +70,7 @@ metadata/_custom_type_script = "uid://cfaw180ous54b"
 script = ExtResource("8_mlgqr")
 rhino = ExtResource("9_be0no")
 amount = 10
+interval = 2.0
 metadata/_custom_type_script = "uid://cwxus0vtccppw"
 
 [sub_resource type="Resource" id="Resource_be0no"]
@@ -133,14 +144,296 @@ script = ExtResource("7_blm8a")
 sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj"), SubResource("Resource_sq6bu"), SubResource("Resource_4b7dj")])
 metadata/_custom_type_script = "uid://cfaw180ous54b"
 
-[sub_resource type="Resource" id="Resource_2cfcp"]
+[sub_resource type="Resource" id="Resource_mwr4f"]
 script = ExtResource("8_mlgqr")
-rhino = ExtResource("17_c70he")
+rhino = ExtResource("17_mkblt")
 metadata/_custom_type_script = "uid://cwxus0vtccppw"
 
 [sub_resource type="Resource" id="Resource_y2ir2"]
 script = ExtResource("7_blm8a")
-sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_2cfcp")])
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_mwr4f")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_1qn5a"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 10
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_leq5k"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("9_be0no")
+amount = 10
+interval = 0.5
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_litwm"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_mkblt")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_g8nl4"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_1qn5a"), SubResource("Resource_leq5k"), SubResource("Resource_litwm")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_vqsqp"]
+script = ExtResource("18_4o3w1")
+health = 400.0
+speed = 25.0
+sprinkles = 25
+damage = 3
+texture = ExtResource("19_6ek7f")
+metadata/_custom_type_script = "uid://mbdrqnrg4ara"
+
+[sub_resource type="Resource" id="Resource_la2vj"]
+script = ExtResource("8_mlgqr")
+rhino = SubResource("Resource_vqsqp")
+amount = 3
+interval = 5.0
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_5cjpp"]
+script = ExtResource("18_4o3w1")
+health = 50.0
+texture = ExtResource("20_4qxv8")
+metadata/_custom_type_script = "uid://mbdrqnrg4ara"
+
+[sub_resource type="Resource" id="Resource_xcq86"]
+script = ExtResource("8_mlgqr")
+rhino = SubResource("Resource_5cjpp")
+amount = 20
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_7s432"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_mkblt")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_baix8"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_la2vj"), SubResource("Resource_xcq86"), SubResource("Resource_7s432")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_s2dh3"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_8kgjo"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_mkblt")
+amount = 3
+interval = 2.5
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_fq3dv"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("9_be0no")
+amount = 10
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_ogd7i"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_s2dh3"), SubResource("Resource_8kgjo"), SubResource("Resource_fq3dv")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_tf62m"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_c70he")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_nc68e"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_r2y85"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("9_be0no")
+amount = 10
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_w5y4v"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_tf62m"), SubResource("Resource_nc68e"), SubResource("Resource_r2y85")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_mkblt"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.25
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_v7gfb"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_c70he")
+amount = 3
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_icjpl"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("9_be0no")
+amount = 10
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_vwuk8"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_mkblt"), SubResource("Resource_v7gfb"), SubResource("Resource_icjpl")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_kycfx"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_c70he")
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_6iak1"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_mkblt")
+amount = 3
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_sp2wr"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_o4st3"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("9_be0no")
+amount = 10
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_f4upa"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_kycfx"), SubResource("Resource_6iak1"), SubResource("Resource_sp2wr"), SubResource("Resource_o4st3")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_fvbyp"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_c70he")
+amount = 5
+interval = 0.5
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_braog"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("17_mkblt")
+amount = 10
+interval = 0.5
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_14ag1"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_7ilj0"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_fvbyp"), SubResource("Resource_braog"), SubResource("Resource_14ag1")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_b7dnk"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 10
+interval = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_4o3w1"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("18_2cfcp")
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_13p8c"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("12_wslke")
+amount = 20
+interval = 0.1
+after = 0.1
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_6ek7f"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_b7dnk"), SubResource("Resource_4o3w1"), SubResource("Resource_13p8c")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_7brxb"]
+script = ExtResource("7_blm8a")
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_4qxv8"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("19_y2ir2")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_fq663"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_4qxv8")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_mniao"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("20_5u2yt")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_yfm5w"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_mniao")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_081xv"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("21_30iet")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_12q1p"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_081xv")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_lhdcv"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("22_mkblt")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_cgoaf"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_lhdcv")])
+metadata/_custom_type_script = "uid://cfaw180ous54b"
+
+[sub_resource type="Resource" id="Resource_xhnbw"]
+script = ExtResource("8_mlgqr")
+rhino = ExtResource("18_mo32q")
+metadata/_custom_type_script = "uid://cwxus0vtccppw"
+
+[sub_resource type="Resource" id="Resource_0bdvc"]
+script = ExtResource("7_blm8a")
+sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_xhnbw")])
 metadata/_custom_type_script = "uid://cfaw180ous54b"
 
 [sub_resource type="LabelSettings" id="LabelSettings_4xfga"]
@@ -174,7 +467,7 @@ curve = SubResource("Curve2D_gyys0")
 script = ExtResource("5_2klcf")
 path = NodePath("../Path2D")
 rhinoScene = ExtResource("1_4xfga")
-waves = Array[ExtResource("7_blm8a")]([SubResource("Resource_2lpho"), SubResource("Resource_be0no"), SubResource("Resource_gw3fx"), SubResource("Resource_p7tei"), SubResource("Resource_6k6j1"), SubResource("Resource_qcc5i"), SubResource("Resource_y2ir2")])
+waves = Array[ExtResource("7_blm8a")]([SubResource("Resource_2lpho"), SubResource("Resource_be0no"), SubResource("Resource_gw3fx"), SubResource("Resource_p7tei"), SubResource("Resource_6k6j1"), SubResource("Resource_qcc5i"), SubResource("Resource_y2ir2"), SubResource("Resource_g8nl4"), SubResource("Resource_baix8"), SubResource("Resource_ogd7i"), SubResource("Resource_w5y4v"), SubResource("Resource_vwuk8"), SubResource("Resource_f4upa"), SubResource("Resource_7ilj0"), SubResource("Resource_6ek7f"), SubResource("Resource_7brxb"), null, null, null, null, null, null, null, null, null, null, null, null, null, SubResource("Resource_fq663"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, SubResource("Resource_yfm5w"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, SubResource("Resource_12q1p"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, SubResource("Resource_cgoaf"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, SubResource("Resource_0bdvc"), null, null, null, null, null, null, null, null, null, null])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1632320307]
 
@@ -234,6 +527,11 @@ layout_mode = 2
 text = "THE SHOP"
 label_settings = SubResource("LabelSettings_4xfga")
 horizontal_alignment = 1
+
+[node name="Heal" type="Button" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1250615034]
+visible = false
+layout_mode = 2
+text = "Heal All - 250"
 
 [node name="Dead" type="Panel" parent="CanvasLayer" unique_id=705154923]
 visible = false
@@ -338,6 +636,10 @@ layout_mode = 2
 focus_mode = 0
 
 [node name="Sell" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=79116323]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Heal" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=827569859]
 layout_mode = 2
 focus_mode = 0
 

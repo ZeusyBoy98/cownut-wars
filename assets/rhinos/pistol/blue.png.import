@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsg8t6anv8m1d"
-path="res://.godot/imported/pistol.png-f9bd1b3806d48e1b076c79ee5ef3f5d3.ctex"
+uid="uid://dtvsei7nx0t8k"
+path="res://.godot/imported/blue.png-b866174049ffd7f7c0e3c4ba7fd843cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rhinos/pistol.png"
-dest_files=["res://.godot/imported/pistol.png-f9bd1b3806d48e1b076c79ee5ef3f5d3.ctex"]
+source_file="res://assets/rhinos/pistol/blue.png"
+dest_files=["res://.godot/imported/blue.png-b866174049ffd7f7c0e3c4ba7fd843cf.ctex"]
 
 [params]
 

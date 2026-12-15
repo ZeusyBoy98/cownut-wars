@@ -131,5 +131,7 @@ func take_damage(amount: float):
 	if not dead:
 		health -= amount
 		if health <= 0:
+			get_tree().current_scene.used.erase(cell)
+			Game.towerCount = get_tree().current_scene.used.size()
 			dead = true
 			queue_free()

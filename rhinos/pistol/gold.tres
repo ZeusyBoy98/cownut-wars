@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RhinoLevel" format=3 uid="uid://ctkwc40adx2b4"]
+
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_s2sn2"]
+[ext_resource type="Texture2D" uid="uid://dqj8vyaq2de3s" path="res://assets/bullets/machine/machine1.png" id="2_0g1s2"]
+[ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="3_dsf01"]
+[ext_resource type="Texture2D" uid="uid://dwe010j0774b2" path="res://assets/rhinos/pistol/gold.png" id="4_s2sn2"]
+
+[resource]
+script = ExtResource("3_dsf01")
+health = 750.0
+speed = 750.0
+sprinkles = 500
+damage = 5
+towerDamage = 100
+shoots = true
+texture = ExtResource("4_s2sn2")
+bullet = ExtResource("1_s2sn2")
+bulletTexture = ExtResource("2_0g1s2")
+metadata/_custom_type_script = "uid://mbdrqnrg4ara"

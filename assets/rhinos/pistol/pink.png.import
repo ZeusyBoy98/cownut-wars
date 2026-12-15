@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddnp3vheu2utb"
-path="res://.godot/imported/runner.png-2ee6a967227fc1dac847ef453c0a967a.ctex"
+uid="uid://jsfd7w502cud"
+path="res://.godot/imported/pink.png-86b5cd68304045c579fd80b7c428fad8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rhinos/runner.png"
-dest_files=["res://.godot/imported/runner.png-2ee6a967227fc1dac847ef453c0a967a.ctex"]
+source_file="res://assets/rhinos/pistol/pink.png"
+dest_files=["res://.godot/imported/pink.png-86b5cd68304045c579fd80b7c428fad8.ctex"]
 
 [params]
 

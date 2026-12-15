@@ -7,6 +7,7 @@ extends Node2D
 @onready var infoStats = $CanvasLayer/TowerInfo/VBoxContainer/Stats
 @onready var upgradeButton = $CanvasLayer/TowerInfo/VBoxContainer/Upgrade
 @onready var sellButton = $CanvasLayer/TowerInfo/VBoxContainer/Sell
+@onready var healButton = $CanvasLayer/TowerInfo/VBoxContainer/Heal
 
 @export var towers: Array[TowerType]
 
@@ -45,6 +46,14 @@ func _ready() -> void:
 			Game.towerCount = used.size()
 			selected.queue_free()
 			select(null)
+	)
+	healButton.pressed.connect(
+		func():
+			if selected.health < selected.maxHealth:
+				selected.health = selected.maxHealth
+				selected.healthBar.hide()
+				Game.sprinkles -= 50
+				refresh()
 	)
 	
 	Game.change_sprinkles.connect(
@@ -193,6 +202,8 @@ func refresh():
 			upgradeButton.text = "Max level"
 			upgradeButton.disabled = true
 		sellButton.text = "Sell + %d" % selected.sell_value()
+		healButton.text = "Heal - 50"
+		healButton.disabled = selected.health == selected.maxHealth
 
 func stat(label: String, base: float, mult: float, nextBase = null) -> String:
 	var text = "%s: %s" % [label, String.num(base, 2)]

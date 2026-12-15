@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RhinoLevel" format=3 uid="uid://bqsr73gqyberv"]
+
+[ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="1_bbgj5"]
+[ext_resource type="Texture2D" uid="uid://lfbh56coo1cf" path="res://assets/rhinos/runner/gold.png" id="2_bbgj5"]
+
+[resource]
+script = ExtResource("1_bbgj5")
+health = 400.0
+speed = 1000.0
+sprinkles = 250
+texture = ExtResource("2_bbgj5")
+metadata/_custom_type_script = "uid://mbdrqnrg4ara"

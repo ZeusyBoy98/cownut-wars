@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q3twgtd8t2ng"
-path="res://.godot/imported/jacked.png-4f546fe7a87cd16afc024727c2d0f908.ctex"
+uid="uid://bxydhxr2p7jsc"
+path="res://.godot/imported/basic.png-46b35faa644535c26e401bb659f39c74.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rhinos/jacked.png"
-dest_files=["res://.godot/imported/jacked.png-4f546fe7a87cd16afc024727c2d0f908.ctex"]
+source_file="res://assets/rhinos/basic/basic.png"
+dest_files=["res://.godot/imported/basic.png-46b35faa644535c26e401bb659f39c74.ctex"]
 
 [params]
 

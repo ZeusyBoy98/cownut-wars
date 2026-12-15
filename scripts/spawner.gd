@@ -5,7 +5,7 @@ signal wave_end
 @export var rhinoScene: PackedScene
 @export var waves: Array[Wave]
 
-var wave = 0
+var wave = 10
 var total = 0
 var spawning = false
 

@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("3_y807y")
-damage = 100.0
+damage = 75.0
 shotRange = 4.0
 fireRate = 0.5
 cost = 350

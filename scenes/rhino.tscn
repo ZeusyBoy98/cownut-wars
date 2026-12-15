@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c47e08c7ige7o"]
 
 [ext_resource type="Script" uid="uid://8q4erq1glwnl" path="res://scripts/rhino.gd" id="1_n4456"]
-[ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic.tres" id="2_gyys0"]
+[ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic/basic.tres" id="2_gyys0"]
 [ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_vccfg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppb5k"]
@@ -55,6 +55,8 @@ max_value = 1.0
 value = 1.0
 
 [node name="Area2D" type="Area2D" parent="Area2D" unique_id=1333391670]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Area2D" unique_id=682132509]
 shape = SubResource("CircleShape2D_jfguu")

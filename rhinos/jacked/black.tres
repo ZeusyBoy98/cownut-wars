@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RhinoLevel" format=3 uid="uid://dygcyysukp62y"]
+
+[ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="1_di0n2"]
+[ext_resource type="Texture2D" uid="uid://1irgklrfxkwr" path="res://assets/rhinos/jacked/black.png" id="2_di0n2"]
+
+[resource]
+script = ExtResource("1_di0n2")
+health = 2000.0
+speed = 100.0
+sprinkles = 300
+damage = 5
+texture = ExtResource("2_di0n2")
+metadata/_custom_type_script = "uid://mbdrqnrg4ara"

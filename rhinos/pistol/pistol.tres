@@ -3,10 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_md35p"]
 [ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="1_xbbaf"]
 [ext_resource type="Texture2D" uid="uid://dqj8vyaq2de3s" path="res://assets/bullets/machine/machine1.png" id="2_visxr"]
-[ext_resource type="Texture2D" uid="uid://dsg8t6anv8m1d" path="res://assets/rhinos/pistol.png" id="4_0fsm3"]
+[ext_resource type="Texture2D" uid="uid://dsg8t6anv8m1d" path="res://assets/rhinos/pistol/pistol.png" id="4_0fsm3"]
 
 [resource]
 script = ExtResource("1_xbbaf")
+health = 200.0
+sprinkles = 15
 towerDamage = 25
 shoots = true
 texture = ExtResource("4_0fsm3")

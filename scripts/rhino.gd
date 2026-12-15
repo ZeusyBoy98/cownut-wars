@@ -59,9 +59,9 @@ func get_target():
 	var good = null
 	for target in targets:
 		if is_instance_valid(target):
-			var rhino = target.get_parent()
-			if good == null or rhino.progress > good.progress:
-				good = rhino
+			var tower = target.get_parent()
+			if good == null:
+				good = tower
 	return good
 
 func shoot():
