@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://7631ulse2rwg"]
+
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_xe2gv"]
+[ext_resource type="Texture2D" uid="uid://c5v5siv04g46e" path="res://assets/bullets/railgun/railgun1.png" id="2_jgpws"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="3_ovudk"]
+[ext_resource type="Texture2D" uid="uid://cmmyhjuopq75" path="res://assets/towers/railgun.png" id="4_37fs4"]
+
+[resource]
+script = ExtResource("3_ovudk")
+damage = 750.0
+health = 800
+shotRange = 25.0
+fireRate = 0.5
+cost = 50000
+texture = ExtResource("4_37fs4")
+bullet = ExtResource("1_xe2gv")
+bulletTexture = ExtResource("2_jgpws")
+textureRotated = true
+bulletSpeed = 5000
+metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

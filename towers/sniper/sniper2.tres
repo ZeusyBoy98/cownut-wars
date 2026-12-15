@@ -9,7 +9,7 @@
 script = ExtResource("3_vut6h")
 shotRange = 4.0
 fireRate = 0.25
-cost = 300
+cost = 400
 texture = ExtResource("4_h3oeu")
 bullet = ExtResource("1_p4lw6")
 bulletTexture = ExtResource("2_tq35m")

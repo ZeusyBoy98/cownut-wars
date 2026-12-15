@@ -10,3 +10,4 @@ extends Resource
 @export var bullet: PackedScene
 @export var bulletTexture: Texture2D
 @export var textureRotated: bool = false
+@export var bulletSpeed: int = 2000

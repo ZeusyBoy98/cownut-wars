@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_s5ghd")
 fireRate = 0.25
-cost = 250
+cost = 350
 texture = ExtResource("3_kvhm0")
 bullet = ExtResource("1_084je")
 bulletTexture = ExtResource("2_kvhm0")

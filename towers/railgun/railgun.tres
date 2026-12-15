@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://bnyfryxcu3cep"]
+
+[ext_resource type="Texture2D" uid="uid://cmmyhjuopq75" path="res://assets/towers/railgun.png" id="1_coe41"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_jc6el"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_coe41"]
+[ext_resource type="Resource" uid="uid://diqlmufyeyphn" path="res://towers/railgun/railgun1.tres" id="3_j7x27"]
+[ext_resource type="Resource" uid="uid://ciycykyhea4ym" path="res://towers/railgun/railgun2.tres" id="4_oq0we"]
+[ext_resource type="Resource" uid="uid://bun77gkvokf5h" path="res://towers/railgun/railgun3.tres" id="5_8u0of"]
+[ext_resource type="Resource" uid="uid://7631ulse2rwg" path="res://towers/railgun/railgun4.tres" id="6_st5j1"]
+[ext_resource type="Resource" uid="uid://crutp6phu3rrh" path="res://towers/railgun/railgun5.tres" id="7_ax5gi"]
+
+[resource]
+script = ExtResource("2_coe41")
+name = "Railgun"
+icon = ExtResource("1_coe41")
+levels = Array[ExtResource("1_jc6el")]([ExtResource("3_j7x27"), ExtResource("4_oq0we"), ExtResource("5_8u0of"), ExtResource("6_st5j1"), ExtResource("7_ax5gi")])
+metadata/_custom_type_script = "uid://532q3af21pwj"

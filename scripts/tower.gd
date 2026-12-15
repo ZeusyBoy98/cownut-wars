@@ -104,6 +104,7 @@ func shoot():
 			bullet.get_node("Sprite2D").rotation_degrees = 45
 		bullet.global_position = $Marker2D.global_position
 		bullet.target = target
+		bullet.speed = Level.bulletSpeed
 		bullet.damage = damage
 
 func can_upgrade() -> bool:

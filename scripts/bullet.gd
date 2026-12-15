@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var speed = 1000
+@export var speed = 2000
 var target: Node2D
 var damage = 0
 
