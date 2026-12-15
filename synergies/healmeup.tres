@@ -8,5 +8,6 @@ script = ExtResource("1_5knuh")
 name = "Heal Me Up"
 description = "All towers get more health."
 cost = 15
+stat = 3
 multiplier = 1.5
 metadata/_custom_type_script = "uid://cvv3kepybxjw2"

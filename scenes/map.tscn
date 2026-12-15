@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bg7ilynktpc58" path="res://scripts/spawner.gd" id="5_2klcf"]
 [ext_resource type="Resource" uid="uid://bxys3182786hi" path="res://towers/machine/machine.tres" id="5_n1psn"]
 [ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="6_c00ee"]
+[ext_resource type="Resource" uid="uid://hoa8k3sts6rl" path="res://towers/bomber/bomber.tres" id="6_mkblt"]
 [ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="7_blm8a"]
 [ext_resource type="Resource" uid="uid://c4dya301huwl" path="res://synergies/knivesout.tres" id="7_p7tei"]
 [ext_resource type="Resource" uid="uid://4f8txn8w8rom" path="res://synergies/healmeup.tres" id="8_5u2yt"]
@@ -436,7 +437,7 @@ font_color = Color(0, 1, 0, 1)
 
 [node name="root" type="Node2D" unique_id=899633725]
 script = ExtResource("1_2lpho")
-towers = Array[ExtResource("2_gw3fx")]([ExtResource("3_gw3fx"), ExtResource("4_gw3fx"), ExtResource("5_n1psn")])
+towers = Array[ExtResource("2_gw3fx")]([ExtResource("3_gw3fx"), ExtResource("4_gw3fx"), ExtResource("5_n1psn"), ExtResource("6_mkblt")])
 synergies = Array[ExtResource("6_c00ee")]([ExtResource("7_p7tei"), ExtResource("8_5u2yt"), ExtResource("9_30iet")])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1165988416]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://hoa8k3sts6rl"]
+
+[ext_resource type="Texture2D" uid="uid://bsl2crv3cddxa" path="res://assets/towers/bomber.png" id="1_7qqb7"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_biiay"]
+[ext_resource type="Resource" uid="uid://br51rva4wcefd" path="res://towers/bomber/bomber1.tres" id="2_7qqb7"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_vub1i"]
+[ext_resource type="Resource" uid="uid://c6qjmb0j3wkpl" path="res://towers/bomber/bomber2.tres" id="4_qqgmm"]
+[ext_resource type="Resource" uid="uid://dr2mwbv7aulw" path="res://towers/bomber/bomber3.tres" id="5_t0lnj"]
+[ext_resource type="Resource" uid="uid://dt33mc6jeh3r3" path="res://towers/bomber/bomber4.tres" id="6_71oyn"]
+[ext_resource type="Resource" uid="uid://bkt7afu0q20op" path="res://towers/bomber/bomber5.tres" id="7_jmakm"]
+
+[resource]
+script = ExtResource("2_vub1i")
+name = "Bomber"
+icon = ExtResource("1_7qqb7")
+levels = Array[ExtResource("1_biiay")]([ExtResource("2_7qqb7"), ExtResource("4_qqgmm"), ExtResource("5_t0lnj"), ExtResource("6_71oyn"), ExtResource("7_jmakm")])
+metadata/_custom_type_script = "uid://532q3af21pwj"

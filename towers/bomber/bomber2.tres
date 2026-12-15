@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://c6qjmb0j3wkpl"]
+
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_5sonw"]
+[ext_resource type="Texture2D" uid="uid://dwc07w7mncceg" path="res://assets/bullets/bomber/bomber1.png" id="2_g8lyu"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="3_n4tv4"]
+[ext_resource type="Texture2D" uid="uid://bsl2crv3cddxa" path="res://assets/towers/bomber.png" id="4_n3vhs"]
+
+[resource]
+script = ExtResource("3_n4tv4")
+damage = 350.0
+health = 300
+shotRange = 100.0
+fireRate = 0.1
+cost = 700
+texture = ExtResource("4_n3vhs")
+bullet = ExtResource("1_5sonw")
+bulletTexture = ExtResource("2_g8lyu")
+metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

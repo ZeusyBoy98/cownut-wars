@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		cooldown = max(cooldown - delta, 0.0)
 		if cooldown == 0.0 and get_target() != null:
 			shoot()
-			cooldown = 1.0
+			cooldown = 1.0 / Level.fireRate
 
 func _process(delta: float) -> void:
 	progress += delta * speed

@@ -83,7 +83,10 @@ func apply():
 	damage = Level.damage * Game.multiplier(Synergy.Stat.Damage, type)
 	shotRange = Level.shotRange * Game.multiplier(Synergy.Stat.ShotRange, type)
 	fireRate = Level.fireRate * Game.multiplier(Synergy.Stat.FireRate, type)
-	health = Level.health * Game.multiplier(Synergy.Stat.Health, type)
+	var newMax = Level.health * Game.multiplier(Synergy.Stat.Health, type)
+	var ratio = health / maxHealth if maxHealth > 0 else 1.0
+	maxHealth = newMax
+	health = newMax * ratio
 	if Level.texture:
 		$Sprite2D.texture = Level.texture
 	if collision.shape == null:
