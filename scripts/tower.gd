@@ -10,12 +10,18 @@ var targets: Array[Area2D] = []
 
 var cooldown = 0.0
 
+var maxHealth = 100.0
+var health = 100.0
+
 var damage: float
 var shotRange: float
 var fireRate: float
 
+var dead = false
+
 @onready var collision = $Area2D/CollisionShape2D
 @onready var area = $Area2D
+@onready var healthBar = $HealthBar
 
 var showRange = false:
 	set(value):
@@ -49,6 +55,9 @@ func _ready() -> void:
 	
 	apply()
 	
+	health = Level.health
+	maxHealth = Level.health
+	
 	Game.change_synergies.connect(apply)
 
 func _physics_process(delta: float) -> void:
@@ -56,6 +65,9 @@ func _physics_process(delta: float) -> void:
 	if cooldown == 0.0 and get_target() != null:
 		shoot()
 		cooldown = 1.0 / fireRate
+
+func _process(_delta: float) -> void:
+	healthBar.value = health / maxHealth
 
 func get_target():
 	var good = null
@@ -113,3 +125,11 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	hovered = false
+
+func take_damage(amount: float):
+	$HealthBar.show()
+	if not dead:
+		health -= amount
+		if health <= 0:
+			dead = true
+			queue_free()

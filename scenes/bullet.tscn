@@ -8,4 +8,5 @@ scale = Vector2(4, 4)
 script = ExtResource("1_mkf8s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2044027886]
+rotation = -1.5707964
 texture = ExtResource("2_y25gk")

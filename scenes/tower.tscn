@@ -8,6 +8,20 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qrbg1"]
 size = Vector2(32, 32)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrbg1"]
+bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.38431373)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfguu"]
+bg_color = Color(0, 0.83137256, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="Tower" type="Node2D" unique_id=2087429554]
 script = ExtResource("1_2x682")
 levels = Array[ExtResource("2_qrbg1")]([ExtResource("3_jfguu")])
@@ -29,6 +43,18 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetector" unique_id=298692217]
 shape = SubResource("RectangleShape2D_qrbg1")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=741991778]
+visible = false
+offset_left = -52.5
+offset_top = -62.7
+offset_right = 52.832993
+offset_bottom = -39.7
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qrbg1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jfguu")
+max_value = 1.0
+value = 1.0
 
 [connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_exited"]
