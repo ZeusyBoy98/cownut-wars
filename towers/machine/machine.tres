@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://bxys3182786hi"]
+
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_fprci"]
+[ext_resource type="Texture2D" uid="uid://bmh0587vyvbft" path="res://assets/towers/machine.png" id="1_yx88l"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_yx88l"]
+[ext_resource type="Resource" uid="uid://cy25tt6snddjh" path="res://towers/machine/machine1.tres" id="3_xft3w"]
+[ext_resource type="Resource" uid="uid://c8h4cpkos63g0" path="res://towers/machine/machine2.tres" id="4_5fwc0"]
+[ext_resource type="Resource" uid="uid://br5rcoovpx8ki" path="res://towers/machine/machine3.tres" id="5_y07an"]
+[ext_resource type="Resource" uid="uid://x7thh6f53gr" path="res://towers/machine/machine4.tres" id="6_cemog"]
+[ext_resource type="Resource" uid="uid://lfwu17h4sp25" path="res://towers/machine/machine5.tres" id="7_ey4x7"]
+
+[resource]
+script = ExtResource("2_yx88l")
+name = "Machine Gun"
+icon = ExtResource("1_yx88l")
+levels = Array[ExtResource("1_fprci")]([ExtResource("3_xft3w"), ExtResource("4_5fwc0"), ExtResource("5_y07an"), ExtResource("6_cemog"), ExtResource("7_ey4x7")])
+metadata/_custom_type_script = "uid://532q3af21pwj"

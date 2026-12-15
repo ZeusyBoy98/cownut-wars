@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://jkt6pgtn2cc"]
+
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_084je"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_s5ghd"]
+[ext_resource type="Texture2D" uid="uid://dunepgt03x43w" path="res://assets/bullets/sniper/sniper1.png" id="2_kvhm0"]
+[ext_resource type="Texture2D" uid="uid://cdbm4pxtd71qx" path="res://assets/towers/sniper.png" id="3_kvhm0"]
+
+[resource]
+script = ExtResource("1_s5ghd")
+fireRate = 0.25
+cost = 250
+texture = ExtResource("3_kvhm0")
+bullet = ExtResource("1_084je")
+bulletTexture = ExtResource("2_kvhm0")
+metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

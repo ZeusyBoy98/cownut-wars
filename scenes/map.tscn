@@ -7,8 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://dhe6lqarjh0fa" path="res://assets/tiles/grass.png" id="2_paxxb"]
 [ext_resource type="Texture2D" uid="uid://dcb6xsiowji74" path="res://assets/tiles/wall.png" id="3_0cso3"]
 [ext_resource type="Resource" uid="uid://dlwvf33pkfcf1" path="res://towers/knife/knife.tres" id="3_gw3fx"]
+[ext_resource type="Resource" uid="uid://db12qpdlxw4kj" path="res://towers/sniper/sniper.tres" id="4_gw3fx"]
 [ext_resource type="Script" uid="uid://bg7ilynktpc58" path="res://scripts/spawner.gd" id="5_2klcf"]
+[ext_resource type="Resource" uid="uid://bxys3182786hi" path="res://towers/machine/machine.tres" id="5_n1psn"]
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="6_c00ee"]
 [ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="7_blm8a"]
+[ext_resource type="Resource" uid="uid://c4dya301huwl" path="res://synergies/knivesout.tres" id="7_p7tei"]
 [ext_resource type="Script" uid="uid://cwxus0vtccppw" path="res://scripts/resources/wave_section.gd" id="8_mlgqr"]
 [ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic.tres" id="9_be0no"]
 [ext_resource type="Resource" uid="uid://c7nv8hdfocqle" path="res://rhinos/runner.tres" id="12_wslke"]
@@ -138,9 +142,14 @@ bg_color = Color(0, 0, 0, 0.9411765)
 font_size = 64
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_qrbg1"]
+font_size = 64
+font_color = Color(0, 1, 0, 1)
+
 [node name="root" type="Node2D" unique_id=899633725]
 script = ExtResource("1_2lpho")
-towers = Array[ExtResource("2_gw3fx")]([ExtResource("3_gw3fx")])
+towers = Array[ExtResource("2_gw3fx")]([ExtResource("3_gw3fx"), ExtResource("4_gw3fx"), ExtResource("5_n1psn")])
+synergies = Array[ExtResource("6_c00ee")]([ExtResource("7_p7tei")])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1165988416]
 scale = Vector2(4, 4)
@@ -202,6 +211,13 @@ text = "Lives:"
 layout_mode = 2
 text = "Sprinkles:"
 
+[node name="SynergyPoints" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=489970792]
+layout_mode = 2
+text = "Synergy: "
+
+[node name="Synergies" type="VBoxContainer" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1005090225]
+layout_mode = 2
+
 [node name="Title" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=924041400]
 layout_mode = 2
 text = "THE SHOP"
@@ -249,6 +265,47 @@ theme_override_font_sizes/font_size = 32
 text = "Quit
 "
 
+[node name="Win" type="Panel" parent="CanvasLayer" unique_id=67651637]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wslke")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Win" unique_id=1361535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Win/MarginContainer" unique_id=1360214992]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Title" type="Label" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1194725361]
+layout_mode = 2
+text = "You Win!"
+label_settings = SubResource("LabelSettings_qrbg1")
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1798488088]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Restart
+"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1977441180]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+
 [node name="TowerInfo" type="PanelContainer" parent="CanvasLayer" unique_id=40737276]
 visible = false
 offset_right = 40.0
@@ -260,8 +317,10 @@ layout_mode = 2
 [node name="Name" type="Label" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=2080054064]
 layout_mode = 2
 
-[node name="Stats" type="Label" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=11929068]
+[node name="Stats" type="RichTextLabel" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=1673320858]
 layout_mode = 2
+bbcode_enabled = true
+fit_content = true
 
 [node name="Upgrade" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=743379405]
 layout_mode = 2
@@ -274,3 +333,5 @@ focus_mode = 0
 [connection signal="pressed" from="CanvasLayer/Shop/VBoxContainer/HBoxContainer/Speed" to="." method="_on_speed_pressed"]
 [connection signal="pressed" from="CanvasLayer/Dead/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/Dead/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Win/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Win/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

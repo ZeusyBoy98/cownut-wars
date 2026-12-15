@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://b1qsggta7k0nh"]
+
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_i06l5"]
+[ext_resource type="Texture2D" uid="uid://g0jwj63elec5" path="res://assets/bullets/knife/knife5.png" id="2_i06l5"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="3_h3q56"]
+[ext_resource type="Texture2D" uid="uid://b1f20y0pji2tr" path="res://assets/towers/knife.png" id="4_ei7r0"]
+
+[resource]
+script = ExtResource("3_h3q56")
+damage = 100.0
+shotRange = 1.5
+fireRate = 2.0
+cost = 250
+texture = ExtResource("4_ei7r0")
+bullet = ExtResource("1_i06l5")
+bulletTexture = ExtResource("2_i06l5")
+textureRotated = true
+metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

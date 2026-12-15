@@ -10,6 +10,8 @@ extends Node2D
 
 @export var towers: Array[TowerType]
 
+@export var synergies: Array[Synergy]
+
 const towerBase = preload("res://scenes/tower.tscn")
 
 var used = {}
@@ -17,6 +19,8 @@ var current: Node2D = null
 var selected: Node2D = null
 
 var buttons = {}
+
+var synergyButtons = {}
 
 var speed = false:
 	set(on):
@@ -38,6 +42,7 @@ func _ready() -> void:
 		func():
 			Game.sprinkles += selected.sell_value()
 			used.erase(selected.cell)
+			Game.towerCount = used.size()
 			selected.queue_free()
 			select(null)
 	)
@@ -87,6 +92,21 @@ func _ready() -> void:
 		new.pressed.connect(start_placement.bind(tower))
 		$CanvasLayer/Shop/VBoxContainer.add_child(new)
 	
+	for synergy in synergies:
+		var button = Button.new()
+		button.toggle_mode = true
+		button.text = "%s (%d)" % [synergy.name, synergy.cost]
+		button.icon = synergy.icon
+		button.tooltip_text = synergy.description
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(Game.toggle.bind(synergy))
+		synergyButtons[button] = synergy
+		$CanvasLayer/Shop/VBoxContainer/Synergies.add_child(button)
+	
+	Game.change_synergies.connect(refresh_synergies)
+	Game.change_synergies.connect(refresh)
+	refresh_synergies()
+	
 	Game.change_sprinkles.connect(
 		func(amount):
 			for button in buttons:
@@ -96,6 +116,12 @@ func _ready() -> void:
 	Game.dead.connect(
 		func():
 			$CanvasLayer/Dead.show()
+	)
+	
+	$Spawner.wave_end.connect(
+		func():
+			if $Spawner.wave >= $Spawner.waves.size():
+				$CanvasLayer/Win.show()
 	)
 
 func start_placement(type: TowerType) -> void:
@@ -138,6 +164,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				current.spent = cost
 				current.cell = cell
 				used[cell] = current
+				Game.towerCount = used.size()
 				current = null
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -150,16 +177,39 @@ func refresh():
 	if info.visible:
 		var now = selected.Level
 		infoName.text = "%s (Level %d)" % [selected.type.name, selected.level + 1]
+		var damageMult = Game.multiplier(Synergy.Stat.Damage, selected.type)
+		var rangeMult = Game.multiplier(Synergy.Stat.ShotRange, selected.type)
+		var rateMult = Game.multiplier(Synergy.Stat.FireRate, selected.type)
+		var next = selected.levels[selected.level + 1] if selected.can_upgrade() else null
+		infoStats.text = "\n".join([
+			stat("Damage", now.damage, damageMult, next.damage if next else null),
+			stat("Range", now.shotRange, rangeMult, next.shotRange if next else null),
+			stat("Fire rate", now.fireRate, rateMult, next.fireRate if next else null),
+		])
 		if selected.can_upgrade():
-			var next = selected.levels[selected.level + 1]
-			infoStats.text = "Damage: %s -> %s\nRange: %s -> %s\nFire rate: %s -> %s" % [now.damage, next.damage, now.shotRange, next.showRange, now.fireRate, next.next.fireRate]
 			upgradeButton.text = "Upgrade - %s" % next.cost
 			upgradeButton.disabled = Game.sprinkles < next.cost
 		else:
-			infoStats.text = "Damage: %s\nRange: %s\nFire rate: %s" % [now.damage, now.shotRange, now.fireRate]
 			upgradeButton.text = "Max level"
 			upgradeButton.disabled = true
 		sellButton.text = "Sell + %d" % selected.sell_value()
+
+func stat(label: String, base: float, mult: float, nextBase = null) -> String:
+	var text = "%s: %s" % [label, String.num(base, 2)]
+	if mult != 1.0:
+		text += " [color=purple](+%s)[/color]" % String.num(base * mult - base, 2)
+	if nextBase != null:
+		text += " -> %s" % String.num(nextBase, 2)
+		if mult != 1.0:
+			text += " [color=purple](+%s)[/color]" % String.num(nextBase * mult - nextBase)
+	return text
+
+func refresh_synergies():
+	$CanvasLayer/Shop/VBoxContainer/SynergyPoints.text = "Synergy: %d / %d" % [Game.usedPoints(), Game.towerCount]
+	for button in synergyButtons:
+		var synergy = synergyButtons[button]
+		button.set_pressed_no_signal(Game.equipped.has(synergy))
+		button.disabled = not (Game.equipped.has(synergy) or Game.canEquip(synergy))
 
 func select(tower):
 	if is_instance_valid(selected):

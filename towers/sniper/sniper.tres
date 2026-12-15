@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://db12qpdlxw4kj"]
+
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_joah7"]
+[ext_resource type="Texture2D" uid="uid://cdbm4pxtd71qx" path="res://assets/towers/sniper.png" id="1_ndqcl"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_ndqcl"]
+[ext_resource type="Resource" uid="uid://jkt6pgtn2cc" path="res://towers/sniper/sniper1.tres" id="3_6jhln"]
+[ext_resource type="Resource" uid="uid://kgyrxroml6ei" path="res://towers/sniper/sniper2.tres" id="4_3443q"]
+[ext_resource type="Resource" uid="uid://c8kwjav5hln0m" path="res://towers/sniper/sniper3.tres" id="5_f3uwn"]
+[ext_resource type="Resource" uid="uid://dah0tyfm2j8de" path="res://towers/sniper/sniper4.tres" id="6_tgnqp"]
+[ext_resource type="Resource" uid="uid://bkkcxemsnbnf5" path="res://towers/sniper/sniper5.tres" id="7_5qw40"]
+
+[resource]
+script = ExtResource("2_ndqcl")
+name = "Sniper"
+icon = ExtResource("1_ndqcl")
+levels = Array[ExtResource("1_joah7")]([ExtResource("3_6jhln"), ExtResource("4_3443q"), ExtResource("5_f3uwn"), ExtResource("6_tgnqp"), ExtResource("7_5qw40")])
+metadata/_custom_type_script = "uid://532q3af21pwj"
