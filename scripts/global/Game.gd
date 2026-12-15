@@ -15,3 +15,8 @@ var lives = 20:
 		change_lives.emit(lives)
 		if lives == 0:
 			dead.emit()
+
+func reset() -> void:
+	sprinkles = 150
+	lives = 20
+	Engine.time_scale = 1.0

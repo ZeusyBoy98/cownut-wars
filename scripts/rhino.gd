@@ -24,7 +24,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	progress += delta * speed
-	if progress_ratio >= 1:
+	if progress_ratio >= 1 and not dead:
+		dead = true
 		end.emit(Level.damage)
 		queue_free()
 	

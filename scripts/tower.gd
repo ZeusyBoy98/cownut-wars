@@ -1,8 +1,11 @@
 extends Node2D
 
 @export var levels: Array[TowerLevel]
+var type: TowerType
 var level = 0
 var Level: TowerLevel
+var spent = 0
+var cell: Vector2i
 var targets: Array[Area2D] = []
 
 @onready var collision = $Area2D/CollisionShape2D
@@ -13,24 +16,34 @@ var showRange = false:
 	set(value):
 		showRange = value
 		queue_redraw()
+var hovered = false:
+	set(value):
+		hovered = value
+		queue_redraw()
+var selected = false:
+	set(value):
+		selected = value
+		queue_redraw()
 
 func _draw() -> void:
-	if showRange:
+	if showRange or hovered or selected:
 		var radius = 64 * Level.shotRange
 		draw_circle(Vector2.ZERO, radius, Color(1, 1, 1, 0.15))
 		draw_arc(Vector2.ZERO, radius, 0, TAU, 64, Color(1, 1, 1, 0.6), 2.0)
 
 func _ready() -> void:
-	area.area_entered.connect(func(target): targets.append(target))
-	area.area_exited.connect(func(target): targets.erase(target))
+	area.area_entered.connect(
+		func(target):
+			if not targets.has(target):
+				targets.append(target)
+	)
+	area.area_exited.connect(
+		func(target): 
+			targets.erase(target)
+	)
 	timer.timeout.connect(shoot)
-	Level = levels[level]
-	if Level.texture:
-		$Sprite2D.texture = Level.texture
-	var circle = CircleShape2D.new()
-	circle.radius = 64 * Level.shotRange
-	collision.shape = circle
-	timer.wait_time = 1.0 / Level.fireRate
+	
+	apply()
 	timer.start()
 
 func get_target():
@@ -41,6 +54,15 @@ func get_target():
 			if good == null or rhino.progress > good.progress:
 				good = rhino
 	return good
+
+func apply():
+	Level = levels[level]
+	if Level.texture:
+		$Sprite2D.texture = Level.texture
+	if collision.shape == null:
+		collision.shape = CircleShape2D.new()
+	collision.shape.radius = 64 * Level.shotRange
+	timer.wait_time = 1.0 / Level.fireRate
 
 func shoot():
 	var target = get_target()
@@ -54,9 +76,26 @@ func shoot():
 		bullet.target = target
 		bullet.damage = Level.damage
 
+func can_upgrade() -> bool:
+	return level + 1 < levels.size()
+
+func upgrade_cost() -> int:
+	return levels[level + 1].cost if can_upgrade() else 0
+
+func sell_value() -> int:
+	return int(spent * 0.7)
+
+func upgrade():
+	if can_upgrade():
+		var cost = upgrade_cost()
+		if Game.sprinkles >= cost:
+			Game.sprinkles -= cost
+			spent += cost
+			level += 1
+			apply()
 
 func _on_mouse_entered() -> void:
-	showRange = true
+	hovered = true
 
 func _on_mouse_exited() -> void:
-	showRange = false
+	hovered = false
