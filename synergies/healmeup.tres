@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Synergy" format=3 uid="uid://4f8txn8w8rom"]
+
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="1_5knuh"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_rxrla"]
+
+[resource]
+script = ExtResource("1_5knuh")
+name = "Heal Me Up"
+description = "All towers get more health."
+cost = 15
+multiplier = 1.5
+metadata/_custom_type_script = "uid://cvv3kepybxjw2"

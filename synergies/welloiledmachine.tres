@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Synergy" format=3 uid="uid://ccyr7qvv5xmrj"]
+
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="1_83tvk"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_qkk7p"]
+[ext_resource type="Resource" uid="uid://bxys3182786hi" path="res://towers/machine/machine.tres" id="3_qkk7p"]
+
+[resource]
+script = ExtResource("1_83tvk")
+name = "Well-Oiled Machine"
+description = "Machine guns get a boost in fire rate."
+cost = 25
+stat = 2
+multiplier = 1.5
+towers = Array[ExtResource("2_qkk7p")]([ExtResource("3_qkk7p")])
+metadata/_custom_type_script = "uid://cvv3kepybxjw2"

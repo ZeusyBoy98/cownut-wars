@@ -13,17 +13,16 @@
 [ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="6_c00ee"]
 [ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="7_blm8a"]
 [ext_resource type="Resource" uid="uid://c4dya301huwl" path="res://synergies/knivesout.tres" id="7_p7tei"]
+[ext_resource type="Resource" uid="uid://4f8txn8w8rom" path="res://synergies/healmeup.tres" id="8_5u2yt"]
 [ext_resource type="Script" uid="uid://cwxus0vtccppw" path="res://scripts/resources/wave_section.gd" id="8_mlgqr"]
+[ext_resource type="Resource" uid="uid://ccyr7qvv5xmrj" path="res://synergies/welloiledmachine.tres" id="9_30iet"]
 [ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic/basic.tres" id="9_be0no"]
 [ext_resource type="Resource" uid="uid://c7nv8hdfocqle" path="res://rhinos/runner/runner.tres" id="12_wslke"]
 [ext_resource type="Resource" uid="uid://cwocgn84cxnii" path="res://rhinos/pistol/pistol.tres" id="17_c70he"]
 [ext_resource type="Resource" uid="uid://bfj172uyt8f7n" path="res://rhinos/jacked/jacked.tres" id="17_mkblt"]
 [ext_resource type="Resource" uid="uid://c062ahtsoa7fv" path="res://rhinos/basic/blue.tres" id="18_2cfcp"]
-[ext_resource type="Script" uid="uid://mbdrqnrg4ara" path="res://scripts/resources/rhino_level.gd" id="18_4o3w1"]
 [ext_resource type="Resource" uid="uid://dr6w37fvpyau1" path="res://rhinos/basic/gold.tres" id="18_mo32q"]
-[ext_resource type="Texture2D" uid="uid://q3twgtd8t2ng" path="res://assets/rhinos/jacked/jacked.png" id="19_6ek7f"]
 [ext_resource type="Resource" uid="uid://nv3g2uyjjrdr" path="res://rhinos/basic/pink.tres" id="19_y2ir2"]
-[ext_resource type="Texture2D" uid="uid://ddnp3vheu2utb" path="res://assets/rhinos/runner/runner.png" id="20_4qxv8"]
 [ext_resource type="Resource" uid="uid://cu58irwv58pye" path="res://rhinos/basic/red.tres" id="20_5u2yt"]
 [ext_resource type="Resource" uid="uid://b8v3tvv8yvvba" path="res://rhinos/basic/white.tres" id="21_30iet"]
 [ext_resource type="Resource" uid="uid://dgpltc5wpi8s4" path="res://rhinos/basic/black.tres" id="22_mkblt"]
@@ -179,31 +178,16 @@ script = ExtResource("7_blm8a")
 sections = Array[ExtResource("8_mlgqr")]([SubResource("Resource_1qn5a"), SubResource("Resource_leq5k"), SubResource("Resource_litwm")])
 metadata/_custom_type_script = "uid://cfaw180ous54b"
 
-[sub_resource type="Resource" id="Resource_vqsqp"]
-script = ExtResource("18_4o3w1")
-health = 400.0
-speed = 25.0
-sprinkles = 25
-damage = 3
-texture = ExtResource("19_6ek7f")
-metadata/_custom_type_script = "uid://mbdrqnrg4ara"
-
 [sub_resource type="Resource" id="Resource_la2vj"]
 script = ExtResource("8_mlgqr")
-rhino = SubResource("Resource_vqsqp")
+rhino = ExtResource("17_mkblt")
 amount = 3
 interval = 5.0
 metadata/_custom_type_script = "uid://cwxus0vtccppw"
 
-[sub_resource type="Resource" id="Resource_5cjpp"]
-script = ExtResource("18_4o3w1")
-health = 50.0
-texture = ExtResource("20_4qxv8")
-metadata/_custom_type_script = "uid://mbdrqnrg4ara"
-
 [sub_resource type="Resource" id="Resource_xcq86"]
 script = ExtResource("8_mlgqr")
-rhino = SubResource("Resource_5cjpp")
+rhino = ExtResource("12_wslke")
 amount = 20
 interval = 0.1
 after = 0.1
@@ -453,7 +437,7 @@ font_color = Color(0, 1, 0, 1)
 [node name="root" type="Node2D" unique_id=899633725]
 script = ExtResource("1_2lpho")
 towers = Array[ExtResource("2_gw3fx")]([ExtResource("3_gw3fx"), ExtResource("4_gw3fx"), ExtResource("5_n1psn")])
-synergies = Array[ExtResource("6_c00ee")]([ExtResource("7_p7tei")])
+synergies = Array[ExtResource("6_c00ee")]([ExtResource("7_p7tei"), ExtResource("8_5u2yt"), ExtResource("9_30iet")])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1165988416]
 scale = Vector2(4, 4)
@@ -528,12 +512,8 @@ text = "THE SHOP"
 label_settings = SubResource("LabelSettings_4xfga")
 horizontal_alignment = 1
 
-[node name="Heal" type="Button" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1250615034]
-visible = false
-layout_mode = 2
-text = "Heal All - 250"
-
 [node name="Dead" type="Panel" parent="CanvasLayer" unique_id=705154923]
+process_mode = 3
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -575,6 +555,7 @@ text = "Quit
 "
 
 [node name="Win" type="Panel" parent="CanvasLayer" unique_id=67651637]
+process_mode = 3
 visible = false
 anchors_preset = 15
 anchor_right = 1.0

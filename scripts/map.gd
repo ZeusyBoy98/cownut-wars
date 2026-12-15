@@ -125,12 +125,14 @@ func _ready() -> void:
 	Game.dead.connect(
 		func():
 			$CanvasLayer/Dead.show()
+			get_tree().paused = true
 	)
 	
 	$Spawner.wave_end.connect(
 		func():
 			if $Spawner.wave >= $Spawner.waves.size():
 				$CanvasLayer/Win.show()
+				get_tree().paused = true
 	)
 
 func start_placement(type: TowerType) -> void:
@@ -153,7 +155,7 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		$Spawner.start()
+		$CanvasLayer/Shop/VBoxContainer/HBoxContainer/Start.press()
 		return
 	if event.is_action_pressed("ui_cancel"):
 		select(null)
@@ -203,7 +205,7 @@ func refresh():
 			upgradeButton.disabled = true
 		sellButton.text = "Sell + %d" % selected.sell_value()
 		healButton.text = "Heal - 50"
-		healButton.disabled = selected.health == selected.maxHealth
+		healButton.disabled = selected.health == selected.maxHealth or Game.sprinkles < 50
 
 func stat(label: String, base: float, mult: float, nextBase = null) -> String:
 	var text = "%s: %s" % [label, String.num(base, 2)]
@@ -212,7 +214,7 @@ func stat(label: String, base: float, mult: float, nextBase = null) -> String:
 	if nextBase != null:
 		text += " -> %s" % String.num(nextBase, 2)
 		if mult != 1.0:
-			text += " [color=purple](+%s)[/color]" % String.num(nextBase * mult - nextBase)
+			text += " [color=purple](+%s)[/color]" % String.num(nextBase * mult - nextBase, 2)
 	return text
 
 func refresh_synergies():
@@ -242,6 +244,7 @@ func _on_speed_pressed() -> void:
 
 func _on_restart_pressed() -> void:
 	Game.reset()
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_quit_pressed() -> void:

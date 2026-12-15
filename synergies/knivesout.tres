@@ -8,6 +8,7 @@
 script = ExtResource("1_qheep")
 name = "Knives Out"
 description = "Your army of knife towers grows stronger, allowing them to throw knives further."
+cost = 10
 stat = 1
 multiplier = 2.0
 towers = Array[ExtResource("2_r7f0i")]([ExtResource("3_r7f0i")])

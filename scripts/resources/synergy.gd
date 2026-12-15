@@ -1,7 +1,7 @@
 class_name Synergy
 extends Resource
 
-enum Stat {Damage, ShotRange, FireRate}
+enum Stat {Damage, ShotRange, FireRate, Health}
 
 @export var name: String
 @export_multiline var description: String

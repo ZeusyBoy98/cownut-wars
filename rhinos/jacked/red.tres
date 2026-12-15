@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_o0r51")
 health = 1000.0
-speed = 50.0
+speed = 80.0
 sprinkles = 100
 damage = 4
 texture = ExtResource("2_o0r51")

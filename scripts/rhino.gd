@@ -8,11 +8,13 @@ signal end(damage: int)
 @onready var healthBar = $Area2D/Overlay/HealthBar
 @onready var overlay = $Area2D/Overlay
 @onready var area = $Area2D/Area2D
+@onready var collision = $Area2D/Area2D/CollisionShape2D
 
 var speed = 200
 
 var maxHealth = 100.0
 var health = 100.0
+var shotRange = 1.5
 
 var dead = false
 
@@ -34,8 +36,13 @@ func _ready() -> void:
 	health = Level.health
 	maxHealth = Level.health
 	speed = Level.speed
+	shotRange = Level.shotRange
+	
 	if Level.texture:
 		$Area2D/Sprite2D.texture = Level.texture
+	if collision.shape == null:
+		collision.shape = CircleShape2D.new()
+	collision.shape.radius = 64 * shotRange
 
 func _physics_process(delta: float) -> void:
 	if Level.shoots:
