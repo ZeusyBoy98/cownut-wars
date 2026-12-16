@@ -15,4 +15,5 @@ cost = 5000
 texture = ExtResource("4_6delh")
 bullet = ExtResource("1_5555r")
 bulletTexture = ExtResource("2_vu118")
+splash = 2.25
 metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

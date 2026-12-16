@@ -17,4 +17,5 @@ bullet = ExtResource("1_xe2gv")
 bulletTexture = ExtResource("2_jgpws")
 textureRotated = true
 bulletSpeed = 5000
+pierce = true
 metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

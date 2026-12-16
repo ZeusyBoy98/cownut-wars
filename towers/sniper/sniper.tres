@@ -14,4 +14,5 @@ script = ExtResource("2_ndqcl")
 name = "Sniper"
 icon = ExtResource("1_ndqcl")
 levels = Array[ExtResource("1_joah7")]([ExtResource("3_6jhln"), ExtResource("4_3443q"), ExtResource("5_f3uwn"), ExtResource("6_tgnqp"), ExtResource("7_5qw40")])
+targeting = 2
 metadata/_custom_type_script = "uid://532q3af21pwj"

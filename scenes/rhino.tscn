@@ -21,7 +21,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Rhino" type="PathFollow2D" unique_id=775176959]
+[node name="Rhino" type="PathFollow2D" unique_id=775176959 groups=["rhinos"]]
 loop = false
 script = ExtResource("1_n4456")
 Level = ExtResource("2_gyys0")

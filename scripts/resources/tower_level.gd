@@ -11,3 +11,7 @@ extends Resource
 @export var bulletTexture: Texture2D
 @export var textureRotated: bool = false
 @export var bulletSpeed: int = 2000
+@export var splash: float = 0.0
+@export var pierce: bool = false
+@export var slowAmount: float = 1.0
+@export var slowTime: float = 0.0

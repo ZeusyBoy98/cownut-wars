@@ -15,10 +15,14 @@ var speed = 200
 var maxHealth = 100.0
 var health = 100.0
 var shotRange = 1.5
+var slowAmount = 1.0
+var slowTime = 0.0
 
 var dead = false
 
 var cooldown = 0.0
+
+var incoming = 0.0
 
 var targets: Array[Area2D] = []
 
@@ -52,7 +56,12 @@ func _physics_process(delta: float) -> void:
 			cooldown = 1.0 / Level.fireRate
 
 func _process(delta: float) -> void:
-	progress += delta * speed
+	slowTime = max(slowTime - delta, 0.0)
+	progress += delta * speed * (slowAmount if slowTime > 0.0 else 1.0)
+	if slowTime > 0.0:
+		modulate = Color(0.0, 0.9, 1.0, 0.7)
+	else:
+		modulate = Color.WHITE
 	if progress_ratio >= 1 and not dead:
 		dead = true
 		end.emit(Level.damage)
@@ -88,3 +97,8 @@ func take_damage(amount: float) -> void:
 			dead = true
 			died.emit(Level.sprinkles)
 			queue_free()
+
+func slow(amount: float, time: float):
+	if slowTime <= 0 or amount < slowAmount:
+		slowAmount = amount
+	slowTime = max(slowTime, time)

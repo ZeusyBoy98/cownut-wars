@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bgn1ipn057b7c"]
+
+[ext_resource type="Script" uid="uid://bi5ieous7ll52" path="res://scripts/menu.gd" id="1_o5qli"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgp6g"]
+bg_color = Color(0.46666667, 0.4392157, 1, 0.6627451)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgp6g"]
+font_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5qli"]
+bg_color = Color(0.011764706, 0, 0.03137255, 0.95686275)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wfyh"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 32
+
+[node name="Panel" type="Panel" unique_id=1635136085]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sgp6g")
+script = ExtResource("1_o5qli")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=180655591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=48353596]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=801366917]
+layout_mode = 2
+text = "Cownut Wars"
+label_settings = SubResource("LabelSettings_sgp6g")
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer" unique_id=664842743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Play"
+
+[node name="Tutorial" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1748048210]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Tutorial"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=99422226]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit"
+
+[node name="Tutorial" type="Panel" parent="." unique_id=1042165107]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o5qli")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tutorial" unique_id=1281977590]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Tutorial/VBoxContainer" unique_id=154178582]
+layout_mode = 2
+text = "Tutorial"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+
+[node name="Content" type="RichTextLabel" parent="Tutorial/VBoxContainer" unique_id=1455146766]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "The evil Rhinos have come from outer space to invade the Cownut planet. You must conscript Cownuts and utilise their different skillsets and prevent them from invading the kingdom and taking over the planet. When you use more Cownuts, you gain access to different [color=purple]Synergies[/color], which boost the power of all your Cownuts, as they work [color=purple]Better Together[/color]."
+fit_content = true
+
+[node name="Break" type="Control" parent="Tutorial/VBoxContainer" unique_id=540387758]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Keybinds" type="Label" parent="Tutorial/VBoxContainer" unique_id=1648152069]
+layout_mode = 2
+text = "Use your mouse as normal, left click to select and place, and right click to cancel."
+label_settings = SubResource("LabelSettings_o5qli")
+horizontal_alignment = 1
+
+[node name="Break2" type="Control" parent="Tutorial/VBoxContainer" unique_id=2010118407]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Close" type="Button" parent="Tutorial/VBoxContainer" unique_id=2138901171]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Close"
+
+[node name="Break3" type="Control" parent="Tutorial/VBoxContainer" unique_id=615558365]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Tutorial/VBoxContainer/Close" to="." method="_on_close_pressed"]

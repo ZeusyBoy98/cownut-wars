@@ -4,15 +4,24 @@ signal wave_end
 @export var path: Path2D
 @export var rhinoScene: PackedScene
 @export var waves: Array[Wave]
+@export var totalWaves = 100
 
 var wave = 0
 var total = 0
 var spawning = false
 
+func get_wave(index: int) -> Wave:
+	if index < waves.size() and waves[index] != null:
+		return waves[index]
+	return WaveGenerator.make(index + 1)
+
+func is_finished() -> bool:
+	return totalWaves > 0 and wave >= totalWaves
+
 func start() -> void:
-	if not spawning and not wave >= waves.size():
+	if not spawning and not is_finished():
 		spawning = true
-		for section in waves[wave].sections:
+		for section in get_wave(wave).sections:
 			for i in section.amount:
 				spawn(section.rhino)
 				await get_tree().create_timer(section.interval, false).timeout

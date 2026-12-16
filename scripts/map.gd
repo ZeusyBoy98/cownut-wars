@@ -5,6 +5,7 @@ extends Node2D
 @onready var info = $CanvasLayer/TowerInfo
 @onready var infoName = $CanvasLayer/TowerInfo/VBoxContainer/Name
 @onready var infoStats = $CanvasLayer/TowerInfo/VBoxContainer/Stats
+@onready var targetButton = $CanvasLayer/TowerInfo/VBoxContainer/Target
 @onready var upgradeButton = $CanvasLayer/TowerInfo/VBoxContainer/Upgrade
 @onready var sellButton = $CanvasLayer/TowerInfo/VBoxContainer/Sell
 @onready var healButton = $CanvasLayer/TowerInfo/VBoxContainer/Heal
@@ -34,6 +35,11 @@ func _ready() -> void:
 	$CanvasLayer/Shop/VBoxContainer/Sprinkles.text = "Sprinkles: " + str(Game.sprinkles)
 	$CanvasLayer/Shop/VBoxContainer/Lives.text = "Lives: " + str(Game.lives)
 	
+	targetButton.pressed.connect(
+		func():
+			selected.targeting = (selected.targeting + 1) % TowerType.Targeting.size()
+			refresh()
+	)
 	upgradeButton.pressed.connect(
 		func():
 			selected.upgrade()
@@ -86,7 +92,7 @@ func _ready() -> void:
 	)
 	$Spawner.wave_end.connect(
 		func():
-			startButton.disabled = $Spawner.wave >= $Spawner.waves.size()
+			startButton.disabled = $Spawner.is_finished()
 	)
 	
 	for tower in towers:
@@ -125,12 +131,13 @@ func _ready() -> void:
 	Game.dead.connect(
 		func():
 			$CanvasLayer/Dead.show()
+			$CanvasLayer/Dead/MarginContainer/VBoxContainer/Waves.text = "Waves Survived: " + str($Spawner.wave if $Spawner.spawning else $Spawner.wave - 1)
 			get_tree().paused = true
 	)
 	
 	$Spawner.wave_end.connect(
 		func():
-			if $Spawner.wave >= $Spawner.waves.size():
+			if $Spawner.is_finished():
 				$CanvasLayer/Win.show()
 				get_tree().paused = true
 	)
@@ -191,11 +198,15 @@ func refresh():
 		var damageMult = Game.multiplier(Synergy.Stat.Damage, selected.type)
 		var rangeMult = Game.multiplier(Synergy.Stat.ShotRange, selected.type)
 		var rateMult = Game.multiplier(Synergy.Stat.FireRate, selected.type)
+		var healthMult = Game.multiplier(Synergy.Stat.Health, selected.type)
+		var slowTimeMult = Game.multiplier(Synergy.Stat.SlowTime, selected.type)
 		var next = selected.levels[selected.level + 1] if selected.can_upgrade() else null
 		infoStats.text = "\n".join([
 			stat("Damage", now.damage, damageMult, next.damage if next else null),
 			stat("Range", now.shotRange, rangeMult, next.shotRange if next else null),
 			stat("Fire rate", now.fireRate, rateMult, next.fireRate if next else null),
+			stat("Health", now.health, healthMult, next.health if next else null),
+			stat("Slow time", now.slowTime, slowTimeMult, next.slowTime if next else null),
 		])
 		if selected.can_upgrade():
 			upgradeButton.text = "Upgrade - %s" % next.cost
@@ -203,6 +214,7 @@ func refresh():
 		else:
 			upgradeButton.text = "Max level"
 			upgradeButton.disabled = true
+		targetButton.text = "Target: " + TowerType.Targeting.keys()[selected.targeting]
 		sellButton.text = "Sell + %d" % selected.sell_value()
 		healButton.text = "Heal - 50"
 		healButton.disabled = selected.health == selected.maxHealth or Game.sprinkles < 50
@@ -248,4 +260,11 @@ func _on_restart_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	Game.reset()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+func _on_exit_map_pressed() -> void:
+	Game.reset()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")

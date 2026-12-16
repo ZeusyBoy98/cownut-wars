@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Synergy" format=3 uid="uid://dfir2usrxy7it"]
+
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="1_04r45"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_58sdy"]
+[ext_resource type="Resource" uid="uid://ckatump7scsv3" path="res://towers/icer/icer.tres" id="3_58sdy"]
+
+[resource]
+script = ExtResource("1_04r45")
+name = "Ice Ice Baby"
+description = "All ice towers get a boost in slow time."
+cost = 15
+stat = 4
+multiplier = 1.5
+towers = Array[ExtResource("2_58sdy")]([ExtResource("3_58sdy")])
+metadata/_custom_type_script = "uid://cvv3kepybxjw2"

@@ -16,6 +16,7 @@ var health = 100.0
 var damage: float
 var shotRange: float
 var fireRate: float
+var targeting = TowerType.Targeting.First
 
 var dead = false
 
@@ -55,8 +56,10 @@ func _ready() -> void:
 	
 	apply()
 	
-	health = Level.health
-	maxHealth = Level.health
+	health = maxHealth
+	
+	if type: 
+		targeting = type.targeting
 	
 	Game.change_synergies.connect(apply)
 
@@ -74,9 +77,24 @@ func get_target():
 	for target in targets:
 		if is_instance_valid(target):
 			var rhino = target.get_parent()
-			if good == null or rhino.progress > good.progress:
+			if rhino.incoming >= rhino.health:
+				continue
+			if good == null or score(rhino) > score(good):
 				good = rhino
 	return good
+
+func score(rhino) -> float:
+	if Level.slowTime > 0.0 and rhino.slowTime > 0.0:
+		return -INF
+	match targeting:
+		TowerType.Targeting.First: 
+			return rhino.progress
+		TowerType.Targeting.Last:
+			return -rhino.progress
+		TowerType.Targeting.Strong:
+			return rhino.health
+		_:
+			return -global_position.distance_to(rhino.global_position)
 
 func apply():
 	Level = levels[level]
@@ -96,6 +114,9 @@ func apply():
 
 func shoot():
 	var target = get_target()
+	if target != null and Level.pierce:
+		pierce(target)
+		return
 	if target != null:
 		var bullet = Level.bullet.instantiate()
 		get_tree().current_scene.add_child(bullet)
@@ -106,6 +127,24 @@ func shoot():
 		bullet.target = target
 		bullet.speed = Level.bulletSpeed
 		bullet.damage = damage
+		bullet.splash = Level.splash * 64
+		bullet.slowAmount = Level.slowAmount
+		bullet.slowTime = Level.slowTime * Game.multiplier(Synergy.Stat.SlowTime, type)
+		target.incoming += damage
+
+func pierce(target):
+	var start = $Marker2D.global_position
+	var end = start + start.direction_to(target.global_position) * 64 * shotRange
+	for rhino in get_tree().get_nodes_in_group("rhinos"):
+		var rhinoPosition = rhino.global_position
+		if Geometry2D.get_closest_point_to_segment(rhinoPosition, start, end).distance_to(rhinoPosition) <= 32:
+			rhino.take_damage(damage)
+	var line = Line2D.new()
+	get_tree().current_scene.add_child(line)
+	line.points = [line.to_local(start), line.to_local(end)]
+	line.width = 10
+	line.default_color = Color.YELLOW
+	line.create_tween().tween_property(line, "modulate:a", 0.0, 0.25).finished.connect(line.queue_free)
 
 func can_upgrade() -> bool:
 	return level + 1 < levels.size()
@@ -124,7 +163,6 @@ func upgrade():
 			spent += cost
 			level += 1
 			apply()
-			maxHealth = Level.health
 			health = maxHealth
 
 func _on_mouse_entered() -> void:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TowerLevel" format=3 uid="uid://cel3qchkw7sa5"]
+
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_g553v"]
+[ext_resource type="PackedScene" uid="uid://v1mtxhkw834u" path="res://scenes/bullet.tscn" id="1_x2wkq"]
+[ext_resource type="Texture2D" uid="uid://cntdsb4hgfmxx" path="res://assets/bullets/icer/icer1.png" id="2_ocd2o"]
+[ext_resource type="Texture2D" uid="uid://bgeb45rv6bhod" path="res://assets/towers/icer.png" id="4_hcfhc"]
+
+[resource]
+script = ExtResource("1_g553v")
+damage = 5.0
+shotRange = 1.5
+cost = 250
+texture = ExtResource("4_hcfhc")
+bullet = ExtResource("1_x2wkq")
+bulletTexture = ExtResource("2_ocd2o")
+bulletSpeed = 1000
+slowAmount = 0.7
+slowTime = 1.5
+metadata/_custom_type_script = "uid://dlqekgk6m2ufk"

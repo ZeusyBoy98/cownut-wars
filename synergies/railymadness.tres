@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Synergy" format=3 uid="uid://cuv0ilar36v0a"]
+
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="1_qa31c"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_vx4jv"]
+[ext_resource type="Resource" uid="uid://bnyfryxcu3cep" path="res://towers/railgun/railgun.tres" id="3_vx4jv"]
+
+[resource]
+script = ExtResource("1_qa31c")
+name = "Raily Madness"
+description = "All railguns get a boost in fire rate."
+cost = 50
+stat = 2
+multiplier = 1.5
+towers = Array[ExtResource("2_vx4jv")]([ExtResource("3_vx4jv")])
+metadata/_custom_type_script = "uid://cvv3kepybxjw2"

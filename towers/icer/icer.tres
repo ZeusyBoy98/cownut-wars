@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TowerType" format=3 uid="uid://ckatump7scsv3"]
+
+[ext_resource type="Texture2D" uid="uid://bgeb45rv6bhod" path="res://assets/towers/icer.png" id="1_8rbgw"]
+[ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="1_mtg0i"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_8rbgw"]
+[ext_resource type="Resource" uid="uid://cel3qchkw7sa5" path="res://towers/icer/icer1.tres" id="3_m7emq"]
+[ext_resource type="Resource" uid="uid://k05hhn257jk4" path="res://towers/icer/icer2.tres" id="4_i88s1"]
+[ext_resource type="Resource" uid="uid://hgpmjg34u5n1" path="res://towers/icer/icer3.tres" id="5_cen25"]
+[ext_resource type="Resource" uid="uid://bw5njf3itihtx" path="res://towers/icer/icer4.tres" id="6_wyd62"]
+[ext_resource type="Resource" uid="uid://cb5y4owgr0mro" path="res://towers/icer/icer5.tres" id="7_1ath2"]
+
+[resource]
+script = ExtResource("2_8rbgw")
+name = "Icer"
+icon = ExtResource("1_8rbgw")
+levels = Array[ExtResource("1_mtg0i")]([ExtResource("3_m7emq"), ExtResource("4_i88s1"), ExtResource("5_cen25"), ExtResource("6_wyd62"), ExtResource("7_1ath2")])
+targeting = 3
+metadata/_custom_type_script = "uid://532q3af21pwj"
