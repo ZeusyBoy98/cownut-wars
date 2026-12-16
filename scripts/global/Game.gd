@@ -7,7 +7,7 @@ signal dead
 
 var equipped: Array[Synergy] = []
 
-var sprinkles = 150:
+var sprinkles = 2000:
 	set(amount):
 		sprinkles = amount
 		change_sprinkles.emit(amount)

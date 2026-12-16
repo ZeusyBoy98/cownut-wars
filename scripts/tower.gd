@@ -180,3 +180,6 @@ func take_damage(amount: float):
 			Game.towerCount = get_tree().current_scene.used.size()
 			dead = true
 			queue_free()
+			var map = get_tree().current_scene
+			if map.selected == self:
+				map.select(null)

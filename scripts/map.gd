@@ -43,6 +43,7 @@ func _ready() -> void:
 	upgradeButton.pressed.connect(
 		func():
 			selected.upgrade()
+			selected.healthBar.hide()
 			refresh()
 	)
 	sellButton.pressed.connect(

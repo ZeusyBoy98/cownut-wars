@@ -379,7 +379,7 @@ metadata/_custom_type_script = "uid://cfaw180ous54b"
 
 [sub_resource type="Resource" id="Resource_o4st3"]
 script = ExtResource("20_wkm8e")
-rhino = ExtResource("26_64spr")
+rhino = ExtResource("27_puu8q")
 amount = 12
 interval = 0.6
 metadata/_custom_type_script = "uid://cwxus0vtccppw"

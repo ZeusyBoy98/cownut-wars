@@ -6,7 +6,7 @@ signal wave_end
 @export var waves: Array[Wave]
 @export var totalWaves = 100
 
-var wave = 0
+var wave = 18
 var total = 0
 var spawning = false
 

@@ -8,6 +8,7 @@
 [resource]
 script = ExtResource("3_fm603")
 damage = 100.0
+health = 375
 shotRange = 5.0
 fireRate = 0.5
 cost = 750
