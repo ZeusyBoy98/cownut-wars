@@ -9,6 +9,7 @@ var next = 0
 
 func _ready() -> void:
 	for i in VOICES:
+		process_mode = Node.PROCESS_MODE_ALWAYS
 		var player = AudioStreamPlayer.new()
 		player.bus = "SFX"
 		add_child(player)
