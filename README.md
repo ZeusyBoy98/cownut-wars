@@ -1,5 +1,5 @@
 # cownut-wars
-![Icon](assets/icon.png)
+![Icon](assets/icon.png) <br>
 A cownut tower defense game!
 
 ## Why?
