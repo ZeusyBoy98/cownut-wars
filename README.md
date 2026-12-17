@@ -13,8 +13,8 @@ Q or E to rotate a tower left or right.
 Go to the website [here](https://wet-cement-studios.itch.io/cownut-wars) and press "Run game". Read the tutorial, and then play the Fields map.
 
 ## Screenshots
-![fields](screenshots/fields)
-![canyon](screenshots/canyon)
+![fields](screenshots/fields.png)
+![canyon](screenshots/canyon.png)
 
 ## AI Use
 AI made the wave generator script so I don't have to make 100 waves by hand. It also assisted with parts of the custom resource system and tower placement.
