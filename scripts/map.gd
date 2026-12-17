@@ -14,6 +14,16 @@ extends Node2D
 
 @export var synergies: Array[Synergy]
 
+@export var music: AudioStream
+
+@export var placeSound: AudioStream
+@export var upgradeSound: AudioStream
+@export var miniMenuSound: AudioStream
+@export var sellSound: AudioStream
+@export var buttonSound: AudioStream
+@export var waveSound: AudioStream
+@export var waveEndSound: AudioStream
+
 const towerBase = preload("res://scenes/tower.tscn")
 
 var used = {}
@@ -26,28 +36,34 @@ var synergyButtons = {}
 
 var speed = false:
 	set(on):
+		Sfx.play(buttonSound)
 		speed = on
 		Engine.time_scale = 2.0 if on else 1.0
 		$CanvasLayer/Shop/VBoxContainer/HBoxContainer/Speed.add_theme_color_override("font_color", Color.GREEN if on else Color.WHITE)
 
 func _ready() -> void:
+	Music.play_track(music)
+	
 	$CanvasLayer/Shop/VBoxContainer/Wave.text = "Wave: " + str($Spawner.wave + 1)
 	$CanvasLayer/Shop/VBoxContainer/Sprinkles.text = "Sprinkles: " + str(Game.sprinkles)
 	$CanvasLayer/Shop/VBoxContainer/Lives.text = "Lives: " + str(Game.lives)
 	
 	targetButton.pressed.connect(
 		func():
+			Sfx.play(miniMenuSound)
 			selected.targeting = (selected.targeting + 1) % TowerType.Targeting.size()
 			refresh()
 	)
 	upgradeButton.pressed.connect(
 		func():
+			Sfx.play(upgradeSound)
 			selected.upgrade()
 			selected.healthBar.hide()
 			refresh()
 	)
 	sellButton.pressed.connect(
 		func():
+			Sfx.play(sellSound)
 			Game.sprinkles += selected.sell_value()
 			used.erase(selected.cell)
 			Game.towerCount = used.size()
@@ -56,6 +72,7 @@ func _ready() -> void:
 	)
 	healButton.pressed.connect(
 		func():
+			Sfx.play(miniMenuSound)
 			if selected.health < selected.maxHealth:
 				selected.health = selected.maxHealth
 				selected.healthBar.hide()
@@ -88,6 +105,7 @@ func _ready() -> void:
 	var startButton = $CanvasLayer/Shop/VBoxContainer/HBoxContainer/Start
 	startButton.pressed.connect(
 		func():
+			Sfx.play(waveSound)
 			startButton.disabled = true
 			$Spawner.start()
 	)
@@ -106,6 +124,7 @@ func _ready() -> void:
 		new.focus_mode = Control.FOCUS_NONE
 		new.disabled = Game.sprinkles < tower.levels[0].cost
 		new.pressed.connect(start_placement.bind(tower))
+		new.pressed.connect(Sfx.play.bind(buttonSound))
 		$CanvasLayer/Shop/VBoxContainer.add_child(new)
 	
 	for synergy in synergies:
@@ -116,6 +135,7 @@ func _ready() -> void:
 		button.tooltip_text = synergy.description
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(Game.toggle.bind(synergy))
+		button.pressed.connect(Sfx.play.bind(buttonSound))
 		synergyButtons[button] = synergy
 		$CanvasLayer/Shop/VBoxContainer/Synergies.add_child(button)
 	
@@ -138,6 +158,7 @@ func _ready() -> void:
 	
 	$Spawner.wave_end.connect(
 		func():
+			Sfx.play(waveEndSound)
 			if $Spawner.is_finished():
 				$CanvasLayer/Win.show()
 				get_tree().paused = true
@@ -168,11 +189,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		select(null)
 		return
+	if event.is_action_pressed("left") and current != null:
+		current.rotation_degrees = current.rotation_degrees - 90
+		return
+	if event.is_action_pressed("right") and current != null:
+		current.rotation_degrees = current.rotation_degrees + 90
+		return
 	if current != null and (event is InputEventMouseButton and event.pressed):
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			current.queue_free()
 			current = null
 		elif event.button_index == MOUSE_BUTTON_LEFT:
+			Sfx.play(placeSound)
 			var cell = mouse_cell()
 			var cost = current.levels[0].cost
 			if can_place(cell) and Game.sprinkles >= cost:
@@ -266,6 +294,7 @@ func _on_quit_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_exit_map_pressed() -> void:
+	Sfx.play(buttonSound)
 	Game.reset()
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main.tscn")

@@ -1,0 +1,332 @@
+[gd_scene format=4 uid="uid://bw2k4cxcq5wtk"]
+
+[ext_resource type="Script" uid="uid://uxlwcpfqlwvk" path="res://scripts/map.gd" id="1_6pmmk"]
+[ext_resource type="Script" uid="uid://532q3af21pwj" path="res://scripts/resources/tower_type.gd" id="2_npp1q"]
+[ext_resource type="Resource" uid="uid://dlwvf33pkfcf1" path="res://towers/knife/knife.tres" id="3_e5ion"]
+[ext_resource type="Resource" uid="uid://ckatump7scsv3" path="res://towers/icer/icer.tres" id="4_7ydlw"]
+[ext_resource type="Resource" uid="uid://db12qpdlxw4kj" path="res://towers/sniper/sniper.tres" id="5_mgqvi"]
+[ext_resource type="Resource" uid="uid://bxys3182786hi" path="res://towers/machine/machine.tres" id="6_ofniw"]
+[ext_resource type="Resource" uid="uid://hoa8k3sts6rl" path="res://towers/bomber/bomber.tres" id="7_wkwbm"]
+[ext_resource type="Resource" uid="uid://bnyfryxcu3cep" path="res://towers/railgun/railgun.tres" id="8_61u1e"]
+[ext_resource type="Script" uid="uid://cvv3kepybxjw2" path="res://scripts/resources/synergy.gd" id="9_1la48"]
+[ext_resource type="Resource" uid="uid://c4dya301huwl" path="res://synergies/knivesout.tres" id="10_w84c7"]
+[ext_resource type="Resource" uid="uid://dfir2usrxy7it" path="res://synergies/iceicebaby.tres" id="11_nxhcu"]
+[ext_resource type="Resource" uid="uid://4f8txn8w8rom" path="res://synergies/healmeup.tres" id="12_kr2cf"]
+[ext_resource type="Resource" uid="uid://ccyr7qvv5xmrj" path="res://synergies/welloiledmachine.tres" id="13_nejhn"]
+[ext_resource type="Resource" uid="uid://41ctj3tnflj4" path="res://synergies/damager.tres" id="14_8ae52"]
+[ext_resource type="Resource" uid="uid://cuv0ilar36v0a" path="res://synergies/railymadness.tres" id="15_h33f5"]
+[ext_resource type="AudioStream" uid="uid://du6ggfr62p2it" path="res://assets/music/Boingboing.wav" id="16_n7c4d"]
+[ext_resource type="Texture2D" uid="uid://dhe6lqarjh0fa" path="res://assets/tiles/grass.png" id="16_ube1u"]
+[ext_resource type="AudioStream" uid="uid://dnldc1apkd0i8" path="res://assets/SFX/drop_001.ogg" id="17_3kya1"]
+[ext_resource type="Texture2D" uid="uid://bvani8nfos2xl" path="res://assets/tiles/path.png" id="17_o2ia1"]
+[ext_resource type="Texture2D" uid="uid://dcb6xsiowji74" path="res://assets/tiles/wall.png" id="18_lq6s1"]
+[ext_resource type="AudioStream" uid="uid://b2h83rr2jwb5i" path="res://assets/SFX/toggle_002.ogg" id="18_rihjh"]
+[ext_resource type="AudioStream" uid="uid://bep2i1exat7p0" path="res://assets/SFX/switch_006.ogg" id="19_6pmmk"]
+[ext_resource type="Texture2D" uid="uid://c2ec8ymjtp1gp" path="res://assets/tiles/canyon.png" id="19_7ydlw"]
+[ext_resource type="Script" uid="uid://bg7ilynktpc58" path="res://scripts/spawner.gd" id="19_i546y"]
+[ext_resource type="Texture2D" uid="uid://bxpjjwg5c53k5" path="res://assets/tiles/canyonpath.png" id="20_mgqvi"]
+[ext_resource type="AudioStream" uid="uid://desth53uyq4d4" path="res://assets/SFX/close_002.ogg" id="20_npp1q"]
+[ext_resource type="PackedScene" uid="uid://c47e08c7ige7o" path="res://scenes/rhino.tscn" id="20_wtwog"]
+[ext_resource type="AudioStream" uid="uid://ciyk0rp8wuji2" path="res://assets/SFX/glass_001.ogg" id="21_e5ion"]
+[ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="21_nm08p"]
+[ext_resource type="Texture2D" uid="uid://videtxxd11n1" path="res://assets/tiles/canyonwall.png" id="21_ofniw"]
+[ext_resource type="AudioStream" uid="uid://dyqc54cfiu0n0" path="res://assets/SFX/confirmation_001.ogg" id="22_7ydlw"]
+[ext_resource type="AudioStream" uid="uid://bofvf83d4xsb1" path="res://assets/SFX/bong_001.ogg" id="23_mgqvi"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
+texture = ExtResource("16_ube1u")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gldc4"]
+texture = ExtResource("17_o2ia1")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0cso3"]
+texture = ExtResource("18_lq6s1")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7lx72"]
+texture = ExtResource("19_7ydlw")
+0:0/0 = 0
+0:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jrq3n"]
+texture = ExtResource("20_mgqvi")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y0cqm"]
+texture = ExtResource("21_ofniw")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4xfga"]
+custom_data_layer_0/name = "usable"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_paxxb")
+sources/1 = SubResource("TileSetAtlasSource_gldc4")
+sources/2 = SubResource("TileSetAtlasSource_0cso3")
+sources/3 = SubResource("TileSetAtlasSource_7lx72")
+sources/4 = SubResource("TileSetAtlasSource_jrq3n")
+sources/5 = SubResource("TileSetAtlasSource_y0cqm")
+
+[sub_resource type="Curve2D" id="Curve2D_gyys0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 128, 0, 0, 0, 0, 1152, 128, 0, 0, 0, 0, 1408, 384, 0, 0, 0, 0, 1408, 768, 0, 0, 0, 0, 1280, 896, 0, 0, 0, 0, 836, 896, 0, 0, 0, 0, 768, 960, 0, 0, 0, 0, 768, 1080)
+}
+point_count = 9
+
+[sub_resource type="LabelSettings" id="LabelSettings_mniao"]
+font_color = Color(1, 0, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4xfga"]
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wslke"]
+bg_color = Color(0, 0, 0, 0.9411765)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gw3fx"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fq663"]
+font_size = 32
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qrbg1"]
+font_size = 64
+font_color = Color(0, 1, 0, 1)
+
+[node name="root" type="Node2D" unique_id=899633725]
+script = ExtResource("1_6pmmk")
+towers = Array[ExtResource("2_npp1q")]([ExtResource("3_e5ion"), ExtResource("4_7ydlw"), ExtResource("5_mgqvi"), ExtResource("6_ofniw"), ExtResource("7_wkwbm"), ExtResource("8_61u1e")])
+synergies = Array[ExtResource("9_1la48")]([ExtResource("10_w84c7"), ExtResource("11_nxhcu"), ExtResource("12_kr2cf"), ExtResource("13_nejhn"), ExtResource("14_8ae52"), ExtResource("15_h33f5")])
+music = ExtResource("16_n7c4d")
+placeSound = ExtResource("17_3kya1")
+upgradeSound = ExtResource("18_rihjh")
+miniMenuSound = ExtResource("19_6pmmk")
+sellSound = ExtResource("20_npp1q")
+buttonSound = ExtResource("21_e5ion")
+waveSound = ExtResource("22_7ydlw")
+waveEndSound = ExtResource("23_mgqvi")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1165988416]
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAAAAAAABAAAAAAAAAAAAAEABAAAAAAAAAABAAEABAAAAAAAAAABAAAABAAAAAAAAAABAAIABAAAAAAAAAACAAIABAAAAAAAAAACAAEABAAAAAAAAAADAAEABAAAAAAAAAADAAIABAAAAAAAAAAEAAEABAAAAAAAAAAEAAIABAAAAAAAAAAFAAEABAAAAAAAAAAFAAIABAAAAAAAAAAGAAEABAAAAAAAAAAGAAIABAAAAAAAAAAHAAEABAAAAAAAAAAHAAIABAAAAAAAAAAIAAIABAAAAAAAAAAIAAEABAAAAAAAAAAJAAEABAAAAAAAAAAJAAIABAAAAAAAAAAKAAEABAAAAAAAAAAKAAIABAAAAAAAAAALAAEABAAAAAAAAAALAAIABAAAAAAAAAAMAAEABAAAAAAAAAAMAAIABAAAAAAAAAANAAEABAAAAAAAAAANAAIABAAAAAAAAAAOAAEABAAAAAAAAAAOAAIABAAAAAAAAAAPAAEABAAAAAAAAAAPAAIABAAAAAAAAAAQAAEABAAAAAAAAAAQAAIABAAAAAAAAAARAAEABAAAAAAAAAARAAIABAAAAAAAAAASAAEABAAAAAAAAAASAAIABAAAAAAAAAATAAIABAAAAAAAAAASAAMABAAAAAAAAAATAAMABAAAAAAAAAAUAAMABAAAAAAAAAATAAQABAAAAAAAAAAUAAQABAAAAAAAAAAUAAUABAAAAAAAAAAVAAUABAAAAAAAAAAVAAQABAAAAAAAAAAVAAYABAAAAAAAAAAWAAYABAAAAAAAAAAWAAUABAAAAAAAAAAVAAcABAAAAAAAAAAVAAgABAAAAAAAAAAWAAcABAAAAAAAAAAWAAgABAAAAAAAAAAVAAkABAAAAAAAAAAWAAkABAAAAAAAAAAWAAoABAAAAAAAAAAVAAoABAAAAAAAAAAWAAsABAAAAAAAAAAVAAsABAAAAAAAAAAVAAwABAAAAAAAAAAWAAwABAAAAAAAAAAUAAwABAAAAAAAAAAUAA0ABAAAAAAAAAAVAA0ABAAAAAAAAAATAA0ABAAAAAAAAAATAA4ABAAAAAAAAAAUAA4ABAAAAAAAAAASAA4ABAAAAAAAAAASAA0ABAAAAAAAAAARAA4ABAAAAAAAAAARAA0ABAAAAAAAAAAQAA4ABAAAAAAAAAAQAA0ABAAAAAAAAAAPAA4ABAAAAAAAAAAPAA0ABAAAAAAAAAAOAA4ABAAAAAAAAAAOAA0ABAAAAAAAAAANAA4ABAAAAAAAAAANAA0ABAAAAAAAAAAMAA0ABAAAAAAAAAAMAA4ABAAAAAAAAAALAA4ABAAAAAAAAAAMAA8ABAAAAAAAAAALAA8ABAAAAAAAAAALABAABAAAAAAAAAAMABAABAAAAAAAAAANABAABQAAAAAAAAAOABAABQAAAAAAAAAPABAABQAAAAAAAAAQABAABQAAAAAAAAARABAABQAAAAAAAAASABAABQAAAAAAAAATABAABQAAAAAAAAAUABAABQAAAAAAAAAVABAABQAAAAAAAAAWABAABQAAAAAAAAAXABAABQAAAAAAAAAYABAABQAAAAAAAAAZABAABQAAAAAAAAAaABAABQAAAAAAAAAbABAABQAAAAAAAAAcABAABQAAAAAAAAAdABAABQAAAAAAAAAKABAABQAAAAAAAAAJABAABQAAAAAAAAAIABAABQAAAAAAAAAHABAABQAAAAAAAAAGABAABQAAAAAAAAAFABAABQAAAAAAAAAEABAABQAAAAAAAAADABAABQAAAAAAAAACABAABQAAAAAAAAABABAABQAAAAAAAAAAABAABQAAAAAAAAAAAAQAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAYAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAkAAwAAAAAAAAAAAAoAAwAAAAAAAAAAAAsAAwAAAAAAAAAAAAwAAwAAAAAAAAAAAA0AAwAAAAAAAAAAAA4AAwAAAAAAAAAAAA8AAwAAAAAAAAABAAQAAwAAAAAAAAABAAUAAwAAAAAAAAABAAYAAwAAAAAAAAABAAcAAwAAAAAAAAABAAgAAwAAAAAAAAABAAkAAwAAAAAAAAABAAoAAwAAAAAAAAABAAsAAwAAAAAAAAABAAwAAwAAAAAAAAABAA0AAwAAAAAAAAABAA4AAwAAAAAAAAABAA8AAwAAAAAAAAACAAQAAwAAAAAAAAACAAUAAwAAAAAAAAACAAYAAwAAAAAAAAACAAcAAwAAAAAAAAACAAgAAwAAAAAAAAACAAkAAwAAAAAAAAACAAoAAwAAAAAAAAACAAsAAwAAAAAAAAACAAwAAwAAAAAAAAACAA0AAwAAAAAAAAACAA4AAwAAAAAAAAACAA8AAwAAAAAAAAADAAQAAwAAAAAAAAADAAUAAwAAAAAAAAADAAYAAwAAAAAAAAADAAcAAwAAAAAAAAADAAgAAwAAAAAAAAADAAkAAwAAAAAAAAADAAoAAwAAAAAAAAADAAsAAwAAAAAAAAADAAwAAwAAAAAAAAADAA0AAwAAAAAAAAADAA4AAwAAAAAAAAADAA8AAwAAAAAAAAAEAAQAAwAAAAAAAAAEAAUAAwAAAAAAAAAEAAYAAwAAAAAAAAAEAAcAAwAAAAAAAAAEAAgAAwAAAAAAAAAEAAkAAwAAAAAAAAAEAAoAAwAAAAAAAAAEAAsAAwAAAAAAAAAEAAwAAwAAAAAAAAAEAA0AAwAAAAAAAAAEAA4AAwAAAAAAAAAEAA8AAwAAAAAAAAAFAAQAAwAAAAAAAAAFAAUAAwAAAAAAAAAFAAYAAwAAAAAAAAAFAAcAAwAAAAAAAAAFAAgAAwAAAAAAAAAFAAkAAwAAAAAAAAAFAAoAAwAAAAAAAAAFAAsAAwAAAAAAAAAFAAwAAwAAAAAAAAAFAA0AAwAAAAAAAAAFAA4AAwAAAAAAAAAFAA8AAwAAAAAAAAAGAAQAAwAAAAAAAAAGAAUAAwAAAAAAAAAGAAYAAwAAAAAAAAAGAAcAAwAAAAAAAAAGAAgAAwAAAAAAAAAGAAkAAwAAAAAAAAAGAAoAAwAAAAAAAAAGAAsAAwAAAAAAAAAGAAwAAwAAAAAAAAAGAA0AAwAAAAAAAAAGAA4AAwAAAAAAAAAGAA8AAwAAAAAAAAAHAAMAAwAAAAAAAAAHAAQAAwAAAAAAAAAHAAUAAwAAAAAAAAAHAAYAAwAAAAAAAAAHAAcAAwAAAAAAAAAHAAgAAwAAAAAAAAAHAAkAAwAAAAAAAAAHAAoAAwAAAAAAAAAHAAsAAwAAAAAAAAAHAAwAAwAAAAAAAAAHAA0AAwAAAAAAAAAHAA4AAwAAAAAAAAAHAA8AAwAAAAAAAAAIAAQAAwAAAAAAAAAIAAUAAwAAAAAAAAAIAAYAAwAAAAAAAAAIAAcAAwAAAAAAAAAIAAgAAwAAAAAAAAAIAAkAAwAAAAAAAAAIAAoAAwAAAAAAAAAIAAsAAwAAAAAAAAAIAAwAAwAAAAAAAAAIAA0AAwAAAAAAAAAIAA4AAwAAAAAAAAAIAA8AAwAAAAAAAAAJAAQAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAAYAAwAAAAAAAAAJAAcAAwAAAAAAAAAJAAgAAwAAAAAAAAAJAAkAAwAAAAAAAAAJAAoAAwAAAAAAAAAJAAsAAwAAAAAAAAAJAAwAAwAAAAAAAAAJAA0AAwAAAAAAAAAJAA4AAwAAAAAAAAAJAA8AAwAAAAAAAAAKAAQAAwAAAAAAAAAKAAUAAwAAAAAAAAAKAAYAAwAAAAAAAAAKAAcAAwAAAAAAAAAKAAgAAwAAAAAAAAAKAAkAAwAAAAAAAAAKAAoAAwAAAAAAAAAKAAsAAwAAAAAAAAAKAAwAAwAAAAAAAAAKAA0AAwAAAAAAAAAKAA4AAwAAAAAAAAAKAA8AAwAAAAAAAAALAAQAAwAAAAAAAAALAAUAAwAAAAAAAAALAAYAAwAAAAAAAAALAAcAAwAAAAAAAAALAAgAAwAAAAAAAAALAAkAAwAAAAAAAAALAAoAAwAAAAAAAAALAAsAAwAAAAAAAAALAAwAAwAAAAAAAAAMAAQAAwAAAAAAAAAMAAUAAwAAAAAAAAAMAAYAAwAAAAAAAAAMAAcAAwAAAAAAAAAMAAgAAwAAAAAAAAAMAAkAAwAAAAAAAAAMAAoAAwAAAAAAAAAMAAsAAwAAAAAAAAAMAAwAAwAAAAAAAAANAAQAAwAAAAAAAAANAAUAAwAAAAAAAAANAAYAAwAAAAAAAAANAAcAAwAAAAAAAAANAAgAAwAAAAAAAAANAAkAAwAAAAAAAAANAAoAAwAAAAAAAAANAAsAAwAAAAAAAAANAAwAAwAAAAAAAAAOAAQAAwAAAAAAAAAOAAUAAwAAAAAAAAAOAAYAAwAAAAAAAAAOAAcAAwAAAAAAAAAOAAgAAwAAAAAAAAAOAAkAAwAAAAAAAAAOAAoAAwAAAAAAAAAOAAsAAwAAAAAAAAAOAAwAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAkAAwAAAAAAAAAPAAoAAwAAAAAAAAAPAAsAAwAAAAAAAAAPAAwABAAAAAAAAAAQAAQAAwAAAAAAAAAQAAUAAwAAAAAAAAAQAAYAAwAAAAAAAAAQAAcAAwAAAAAAAAAQAAgAAwAAAAAAAAAQAAkAAwAAAAAAAAAQAAoAAwAAAAAAAAAQAAsAAwAAAAAAAAAQAAwABAAAAAAAAAARAAQAAwAAAAAAAAARAAUAAwAAAAAAAAARAAYAAwAAAAAAAAARAAcAAwAAAAAAAAARAAgAAwAAAAAAAAARAAkAAwAAAAAAAAARAAoAAwAAAAAAAAARAAsAAwAAAAAAAAARAAwAAwAAAAAAAAALAA0ABAAAAAAAAAASAAUAAwAAAAAAAAASAAYAAwAAAAAAAAASAAcAAwAAAAAAAAASAAgAAwAAAAAAAAASAAkAAwAAAAAAAAASAAoAAwAAAAAAAAASAAsAAwAAAAAAAAASAAwAAwAAAAAAAAATAAYAAwAAAAAAAAATAAcAAwAAAAAAAAATAAgAAwAAAAAAAAATAAkAAwAAAAAAAAATAAoAAwAAAAAAAAATAAsAAwAAAAAAAAATAAwAAwAAAAAAAAASAAQAAwAAAAAAAAAUAAYABAAAAAAAAAAUAAcABAAAAAAAAAAUAAgABAAAAAAAAAAUAAkABAAAAAAAAAAUAAoABAAAAAAAAAAUAAsABAAAAAAAAAASAAAABAAAAAAAAAATAAAABAAAAAAAAAAUAAAABAAAAAAAAAAVAAAAAwAAAAAAAAAWAAAAAwAAAAAAAAAXAAAAAwAAAAAAAAAYAAAAAwAAAAAAAAAZAAAAAwAAAAAAAAAaAAAAAwAAAAAAAAAbAAAAAwAAAAAAAAAcAAAAAwAAAAAAAAAdAAAAAwAAAAAAAAATAAEABAAAAAAAAAAUAAEABAAAAAAAAAAVAAEAAwAAAAAAAAAWAAEAAwAAAAAAAAAXAAEABAAAAAAAAAAYAAEABAAAAAAAAAAZAAEABAAAAAAAAAAaAAEABAAAAAAAAAAbAAEABAAAAAAAAAAcAAEABAAAAAAAAAAdAAEABAAAAAAAAAAUAAIABAAAAAAAAAAVAAIABAAAAAAAAAAWAAIAAwAAAAAAAAAXAAIABAAAAAAAAAAYAAIABAAAAAAAAAAZAAIABAAAAAAAAAAaAAIABAAAAAAAAAAbAAIABAAAAAAAAAAcAAIABAAAAAAAAAAdAAIABAAAAAAAAAAVAAMABAAAAAAAAAAWAAMABAAAAAAAAAAXAAMAAwAAAAAAAAAYAAMAAwAAAAAAAAAZAAMAAwAAAAAAAAAaAAMAAwAAAAAAAAAbAAMAAwAAAAAAAAAcAAMAAwAAAAAAAAAdAAMAAwAAAAAAAAAWAAQABAAAAAAAAAAXAAQAAwAAAAAAAAAYAAQAAwAAAAAAAAAZAAQAAwAAAAAAAAAaAAQAAwAAAAAAAAAbAAQAAwAAAAAAAAAcAAQAAwAAAAAAAAAdAAQAAwAAAAAAAAAXAAUAAwAAAAAAAAAXAAYAAwAAAAAAAAAXAAcAAwAAAAAAAAAXAAgAAwAAAAAAAAAXAAkAAwAAAAAAAAAXAAoAAwAAAAAAAAAXAAsAAwAAAAAAAAAXAAwAAwAAAAAAAAAXAA0AAwAAAAAAAAAXAA4AAwAAAAAAAAAXAA8AAwAAAAAAAAAYAAUAAwAAAAAAAAAYAAYAAwAAAAAAAAAYAAcAAwAAAAAAAAAYAAgAAwAAAAAAAAAYAAkAAwAAAAAAAAAYAAoAAwAAAAAAAAAYAAsAAwAAAAAAAAAYAAwAAwAAAAAAAAAYAA0AAwAAAAAAAAAYAA4AAwAAAAAAAAAYAA8AAwAAAAAAAAAZAAUAAwAAAAAAAAAZAAYAAwAAAAAAAAAZAAcAAwAAAAAAAAAZAAgAAwAAAAAAAAAZAAkAAwAAAAAAAAAZAAoAAwAAAAAAAAAZAAsAAwAAAAAAAAAZAAwAAwAAAAAAAAAZAA0AAwAAAAAAAAAZAA4AAwAAAAAAAAAZAA8AAwAAAAAAAAAaAAUAAwAAAAAAAAAaAAYAAwAAAAAAAAAaAAcAAwAAAAAAAAAaAAgAAwAAAAAAAAAaAAkAAwAAAAAAAAAaAAoAAwAAAAAAAAAaAAsAAwAAAAAAAAAaAAwAAwAAAAAAAAAaAA0AAwAAAAAAAAAaAA4AAwAAAAAAAAAaAA8AAwAAAAAAAAAbAAUAAwAAAAAAAAAbAAYAAwAAAAAAAAAbAAcAAwAAAAAAAAAbAAgAAwAAAAAAAAAbAAkAAwAAAAAAAAAbAAoAAwAAAAAAAAAbAAsAAwAAAAAAAAAbAAwAAwAAAAAAAAAbAA0AAwAAAAAAAAAbAA4AAwAAAAAAAAAbAA8AAwAAAAAAAAAcAAUAAwAAAAAAAAAcAAYAAwAAAAAAAAAcAAcAAwAAAAAAAAAcAAgAAwAAAAAAAAAcAAkAAwAAAAAAAAAcAAoAAwAAAAAAAAAcAAsAAwAAAAAAAAAcAAwAAwAAAAAAAAAcAA0AAwAAAAAAAAAcAA4AAwAAAAAAAAAcAA8AAwAAAAAAAAAdAAUAAwAAAAAAAAAdAAYAAwAAAAAAAAAdAAcAAwAAAAAAAAAdAAgAAwAAAAAAAAAdAAkAAwAAAAAAAAAdAAoAAwAAAAAAAAAdAAsAAwAAAAAAAAAdAAwAAwAAAAAAAAAdAA0AAwAAAAAAAAAdAA4AAwAAAAAAAAAdAA8AAwAAAAAAAAAWAA0ABAAAAAAAAAAWAA4AAwAAAAAAAAAWAA8AAwAAAAAAAAAVAA4ABAAAAAAAAAAVAA8AAwAAAAAAAAANAA8ABAAAAAAAAAAOAA8AAwAAAAAAAAAPAA8ABAAAAAAAAAAQAA8ABAAAAAAAAAARAA8AAwAAAAAAAAASAA8AAwAAAAAAAAATAA8ABAAAAAAAAAAUAA8ABAAAAAAAAAACAAAABAAAAAAAAAADAAAAAwAAAAAAAAADAAMAAwAAAAAAAAACAAMAAwAAAAAAAAABAAMAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAIABAAAAAAAAAAHAAAAAwAAAAAAAAAEAAAAAwAAAAAAAAAFAAAAAwAAAAAAAAAGAAAAAwAAAAAAAAAIAAAABAAAAAAAAAAJAAAABAAAAAAAAAAKAAAABAAAAAAAAAANAAAAAwAAAAAAAAAOAAAABAAAAAAAAAAPAAAABAAAAAAAAAAQAAAAAwAAAAAAAAARAAAAAwAAAAAAAAANAAMAAwAAAAAAAAAOAAMABAAAAAAAAAAPAAMABAAAAAAAAAAQAAMAAwAAAAAAAAARAAMAAwAAAAAAAAAKAAMABAAAAAAAAAAJAAMABAAAAAAAAAAIAAMABAAAAAAAAAAGAAMAAwAAAAAAAAAFAAMAAwAAAAAAAAAEAAMAAwAAAAAAAAALAAAAAwAAAAAAAAALAAMAAwAAAAAAAAAMAAAAAwAAAAAAAAAMAAMAAwAAAAAAAAATAAUAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_4xfga")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1513190743]
+curve = SubResource("Curve2D_gyys0")
+
+[node name="Spawner" type="Node" parent="." unique_id=1000730916 node_paths=PackedStringArray("path")]
+script = ExtResource("19_i546y")
+path = NodePath("../Path2D")
+rhinoScene = ExtResource("20_wtwog")
+waves = Array[ExtResource("21_nm08p")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+amount = 1.25
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1632320307]
+
+[node name="Shop" type="Panel" parent="CanvasLayer" unique_id=966566821]
+offset_left = 1664.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Shop" unique_id=2078908927]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1546343257]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Start" type="Button" parent="CanvasLayer/Shop/VBoxContainer/HBoxContainer" unique_id=491403364]
+layout_mode = 2
+focus_mode = 0
+text = "Start Wave"
+
+[node name="Speed" type="Button" parent="CanvasLayer/Shop/VBoxContainer/HBoxContainer" unique_id=811206636]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+text = "Double Speed"
+
+[node name="Wave" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1969199909]
+layout_mode = 2
+text = "Wave:"
+
+[node name="Lives" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=199234006]
+layout_mode = 2
+text = "Lives:"
+
+[node name="Sprinkles" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1928195940]
+layout_mode = 2
+text = "Sprinkles:"
+
+[node name="SynergyPoints" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=489970792]
+layout_mode = 2
+text = "Synergy: "
+label_settings = SubResource("LabelSettings_mniao")
+
+[node name="Synergies" type="VBoxContainer" parent="CanvasLayer/Shop/VBoxContainer" unique_id=1005090225]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Shop/VBoxContainer" unique_id=924041400]
+layout_mode = 2
+text = "THE SHOP"
+label_settings = SubResource("LabelSettings_4xfga")
+horizontal_alignment = 1
+
+[node name="QuitContainer" type="VBoxContainer" parent="CanvasLayer/Shop" unique_id=1655785482]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="Exit Map" type="Button" parent="CanvasLayer/Shop/QuitContainer" unique_id=1982550271]
+layout_mode = 2
+text = "Exit Map"
+
+[node name="Dead" type="Panel" parent="CanvasLayer" unique_id=705154923]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wslke")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dead" unique_id=1193885213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Dead/MarginContainer" unique_id=71617175]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Title" type="Label" parent="CanvasLayer/Dead/MarginContainer/VBoxContainer" unique_id=410410208]
+layout_mode = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_gw3fx")
+horizontal_alignment = 1
+
+[node name="Waves" type="Label" parent="CanvasLayer/Dead/MarginContainer/VBoxContainer" unique_id=1018765759]
+layout_mode = 2
+text = "Waves: "
+label_settings = SubResource("LabelSettings_fq663")
+
+[node name="Restart" type="Button" parent="CanvasLayer/Dead/MarginContainer/VBoxContainer" unique_id=1215591993]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Restart
+"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Dead/MarginContainer/VBoxContainer" unique_id=1139522815]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+
+[node name="Win" type="Panel" parent="CanvasLayer" unique_id=67651637]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wslke")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Win" unique_id=1361535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Win/MarginContainer" unique_id=1360214992]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Title" type="Label" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1194725361]
+layout_mode = 2
+text = "You Win!"
+label_settings = SubResource("LabelSettings_qrbg1")
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1798488088]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Restart
+"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Win/MarginContainer/VBoxContainer" unique_id=1977441180]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+
+[node name="TowerInfo" type="PanelContainer" parent="CanvasLayer" unique_id=40737276]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -63.0
+offset_right = 192.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/TowerInfo" unique_id=1853744140]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=2080054064]
+layout_mode = 2
+
+[node name="Stats" type="RichTextLabel" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=1673320858]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="Target" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=596555934]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Upgrade" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=743379405]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Sell" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=79116323]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Heal" type="Button" parent="CanvasLayer/TowerInfo/VBoxContainer" unique_id=827569859]
+layout_mode = 2
+focus_mode = 0
+
+[connection signal="pressed" from="CanvasLayer/Shop/VBoxContainer/HBoxContainer/Speed" to="." method="_on_speed_pressed"]
+[connection signal="pressed" from="CanvasLayer/Shop/QuitContainer/Exit Map" to="." method="_on_exit_map_pressed"]
+[connection signal="pressed" from="CanvasLayer/Dead/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Dead/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Win/MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/Win/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

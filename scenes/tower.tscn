@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bb5hwfb2smior" path="res://assets/icon.svg" id="2_ay4al"]
 [ext_resource type="Script" uid="uid://dlqekgk6m2ufk" path="res://scripts/resources/tower_level.gd" id="2_qrbg1"]
 [ext_resource type="Resource" uid="uid://b8w8hf1vwl5fj" path="res://towers/knife/knife1.tres" id="3_jfguu"]
+[ext_resource type="AudioStream" uid="uid://ye8lcl8hgu22" path="res://assets/SFX/error_006.ogg" id="4_jfguu"]
+[ext_resource type="AudioStream" uid="uid://dnldc1apkd0i8" path="res://assets/SFX/drop_001.ogg" id="5_85u2j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qrbg1"]
 size = Vector2(32, 32)
@@ -25,6 +27,8 @@ corner_radius_bottom_left = 8
 [node name="Tower" type="Node2D" unique_id=2087429554]
 script = ExtResource("1_2x682")
 levels = Array[ExtResource("2_qrbg1")]([ExtResource("3_jfguu")])
+damageSound = ExtResource("4_jfguu")
+shootSound = ExtResource("5_85u2j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=621955901]
 scale = Vector2(4, 4)

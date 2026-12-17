@@ -18,6 +18,8 @@ var shotRange = 1.5
 var slowAmount = 1.0
 var slowTime = 0.0
 
+var hard = 1.0
+
 var dead = false
 
 var cooldown = 0.0
@@ -37,8 +39,8 @@ func _ready() -> void:
 			targets.erase(target)
 	)
 	
-	health = Level.health
-	maxHealth = Level.health
+	health = Level.health * hard
+	maxHealth = health
 	speed = Level.speed
 	shotRange = Level.shotRange
 	

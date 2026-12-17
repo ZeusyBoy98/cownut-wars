@@ -7,12 +7,12 @@
 
 [resource]
 script = ExtResource("3_dsf01")
-health = 750.0
+health = 3750.0
 speed = 750.0
-sprinkles = 500
+sprinkles = 110
 damage = 5
-towerDamage = 100
 shoots = true
+towerDamage = 100
 texture = ExtResource("4_s2sn2")
 bullet = ExtResource("1_s2sn2")
 bulletTexture = ExtResource("2_0g1s2")

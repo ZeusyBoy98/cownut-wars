@@ -24,6 +24,10 @@ var dead = false
 @onready var area = $Area2D
 @onready var healthBar = $HealthBar
 
+@export var damageSound: AudioStream
+@export var shootSound: AudioStream
+@export var pierceSound: AudioStream
+
 var showRange = false:
 	set(value):
 		showRange = value
@@ -118,6 +122,7 @@ func shoot():
 		pierce(target)
 		return
 	if target != null:
+		Sfx.play(shootSound, -10.0)
 		var bullet = Level.bullet.instantiate()
 		get_tree().current_scene.add_child(bullet)
 		bullet.get_node("Sprite2D").texture = Level.bulletTexture
@@ -133,6 +138,7 @@ func shoot():
 		target.incoming += damage
 
 func pierce(target):
+	Sfx.play(pierceSound)
 	var start = $Marker2D.global_position
 	var end = start + start.direction_to(target.global_position) * 64 * shotRange
 	for rhino in get_tree().get_nodes_in_group("rhinos"):
@@ -173,6 +179,7 @@ func _on_mouse_exited() -> void:
 
 func take_damage(amount: float):
 	$HealthBar.show()
+	Sfx.play(damageSound)
 	if not dead:
 		health -= amount
 		if health <= 0:

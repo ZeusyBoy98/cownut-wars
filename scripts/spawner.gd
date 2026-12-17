@@ -6,7 +6,12 @@ signal wave_end
 @export var waves: Array[Wave]
 @export var totalWaves = 100
 
-var wave = 18
+@export var amount = 1.0
+@export var hard = 1.0
+
+@export var endSound: AudioStream
+
+var wave = 0
 var total = 0
 var spawning = false
 
@@ -22,7 +27,7 @@ func start() -> void:
 	if not spawning and not is_finished():
 		spawning = true
 		for section in get_wave(wave).sections:
-			for i in section.amount:
+			for i in maxi(1, roundi(section.amount * amount)):
 				spawn(section.rhino)
 				await get_tree().create_timer(section.interval, false).timeout
 			await get_tree().create_timer(section.after, false).timeout
@@ -34,6 +39,7 @@ func start() -> void:
 func spawn(level: RhinoLevel) -> void:
 	var rhino = rhinoScene.instantiate()
 	rhino.Level = level
+	rhino.hard = hard
 	rhino.died.connect(_on_dead)
 	rhino.end.connect(_on_end)
 	total += 1
@@ -46,6 +52,7 @@ func _on_dead(sprinkles: int) -> void:
 		wave_end.emit()
 
 func _on_end(damage: int) -> void:
+	Sfx.play(endSound)
 	Game.lives -= damage
 	total -= 1
 	if not spawning and total == 0:

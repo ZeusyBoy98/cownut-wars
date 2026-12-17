@@ -17,14 +17,22 @@
 [ext_resource type="Resource" uid="uid://cuv0ilar36v0a" path="res://synergies/railymadness.tres" id="13_6io6e"]
 [ext_resource type="Texture2D" uid="uid://dhe6lqarjh0fa" path="res://assets/tiles/grass.png" id="14_nud7t"]
 [ext_resource type="Texture2D" uid="uid://bvani8nfos2xl" path="res://assets/tiles/path.png" id="15_p1glm"]
+[ext_resource type="AudioStream" uid="uid://b7edj4u4iy3p3" path="res://assets/music/Ascension.wav" id="16_h4dgk"]
 [ext_resource type="Texture2D" uid="uid://dcb6xsiowji74" path="res://assets/tiles/wall.png" id="16_w8adm"]
+[ext_resource type="AudioStream" uid="uid://dnldc1apkd0i8" path="res://assets/SFX/drop_001.ogg" id="17_0a3rw"]
 [ext_resource type="Script" uid="uid://bg7ilynktpc58" path="res://scripts/spawner.gd" id="17_7w7ow"]
 [ext_resource type="PackedScene" uid="uid://c47e08c7ige7o" path="res://scenes/rhino.tscn" id="18_3u2o3"]
+[ext_resource type="AudioStream" uid="uid://b2h83rr2jwb5i" path="res://assets/SFX/toggle_002.ogg" id="18_poq8q"]
 [ext_resource type="Script" uid="uid://cfaw180ous54b" path="res://scripts/resources/wave.gd" id="19_etxbn"]
+[ext_resource type="AudioStream" uid="uid://bep2i1exat7p0" path="res://assets/SFX/switch_006.ogg" id="19_uli50"]
+[ext_resource type="AudioStream" uid="uid://desth53uyq4d4" path="res://assets/SFX/close_002.ogg" id="20_n2g8h"]
 [ext_resource type="Script" uid="uid://cwxus0vtccppw" path="res://scripts/resources/wave_section.gd" id="20_wkm8e"]
 [ext_resource type="Resource" uid="uid://bqwapcwdnils8" path="res://rhinos/basic/basic.tres" id="21_2el8p"]
+[ext_resource type="AudioStream" uid="uid://ciyk0rp8wuji2" path="res://assets/SFX/glass_001.ogg" id="21_48ybh"]
+[ext_resource type="AudioStream" uid="uid://dyqc54cfiu0n0" path="res://assets/SFX/confirmation_001.ogg" id="22_22c7f"]
 [ext_resource type="Resource" uid="uid://c7nv8hdfocqle" path="res://rhinos/runner/runner.tres" id="22_wnorq"]
 [ext_resource type="Resource" uid="uid://bfj172uyt8f7n" path="res://rhinos/jacked/jacked.tres" id="23_gtife"]
+[ext_resource type="AudioStream" uid="uid://bofvf83d4xsb1" path="res://assets/SFX/bong_001.ogg" id="23_vf6un"]
 [ext_resource type="Resource" uid="uid://cwocgn84cxnii" path="res://rhinos/pistol/pistol.tres" id="24_b1ci2"]
 [ext_resource type="Resource" uid="uid://c062ahtsoa7fv" path="res://rhinos/basic/blue.tres" id="25_mf2tf"]
 [ext_resource type="Resource" uid="uid://c4r42yf8dix3l" path="res://rhinos/pistol/blue.tres" id="26_64spr"]
@@ -34,6 +42,7 @@
 [ext_resource type="Resource" uid="uid://bekby3ht4m5r" path="res://rhinos/runner/pink.tres" id="30_n8fhx"]
 [ext_resource type="Resource" uid="uid://drqy43ocqrmsp" path="res://rhinos/jacked/pink.tres" id="31_knyks"]
 [ext_resource type="Resource" uid="uid://brb4ry5ugqxky" path="res://rhinos/pistol/pink.tres" id="32_11uj2"]
+[ext_resource type="AudioStream" uid="uid://dyvpt21x0uhky" path="res://assets/SFX/scratch_005.ogg" id="40_n2g8h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("14_nud7t")
@@ -1033,6 +1042,14 @@ font_color = Color(0, 1, 0, 1)
 script = ExtResource("1_t5dlc")
 towers = Array[ExtResource("2_i3o3g")]([ExtResource("3_8u2lm"), ExtResource("4_i3o3g"), ExtResource("4_h4dgk"), ExtResource("5_0a3rw"), ExtResource("6_poq8q"), ExtResource("7_m2kof")])
 synergies = Array[ExtResource("8_uli50")]([ExtResource("9_n2g8h"), ExtResource("11_8u2lm"), ExtResource("10_48ybh"), ExtResource("11_22c7f"), ExtResource("12_vf6un"), ExtResource("13_6io6e")])
+music = ExtResource("16_h4dgk")
+placeSound = ExtResource("17_0a3rw")
+upgradeSound = ExtResource("18_poq8q")
+miniMenuSound = ExtResource("19_uli50")
+sellSound = ExtResource("20_n2g8h")
+buttonSound = ExtResource("21_48ybh")
+waveSound = ExtResource("22_22c7f")
+waveEndSound = ExtResource("23_vf6un")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1165988416]
 scale = Vector2(4, 4)
@@ -1047,6 +1064,7 @@ script = ExtResource("17_7w7ow")
 path = NodePath("../Path2D")
 rhinoScene = ExtResource("18_3u2o3")
 waves = Array[ExtResource("19_etxbn")]([SubResource("Resource_2lpho"), SubResource("Resource_be0no"), SubResource("Resource_gw3fx"), SubResource("Resource_p7tei"), SubResource("Resource_6k6j1"), SubResource("Resource_qcc5i"), SubResource("Resource_y2ir2"), SubResource("Resource_g8nl4"), SubResource("Resource_baix8"), SubResource("Resource_ogd7i"), SubResource("Resource_w5y4v"), SubResource("Resource_vwuk8"), SubResource("Resource_f4upa"), SubResource("Resource_7ilj0"), SubResource("Resource_6ek7f"), SubResource("Resource_fq3dv"), SubResource("Resource_sp2wr"), SubResource("Resource_kk4w4"), SubResource("Resource_wbs3n"), SubResource("Resource_mwd64"), SubResource("Resource_yxwsa"), SubResource("Resource_0bapr"), SubResource("Resource_ehwho"), SubResource("Resource_g204o"), SubResource("Resource_wo4p6"), SubResource("Resource_g3hca"), SubResource("Resource_c5a8o"), SubResource("Resource_x6qu5"), SubResource("Resource_fq663"), SubResource("Resource_nk0xt"), SubResource("Resource_2nsuc"), SubResource("Resource_pie5y"), SubResource("Resource_8bpgt"), SubResource("Resource_o6pjl"), SubResource("Resource_5g3sy"), SubResource("Resource_7upxd"), SubResource("Resource_sxfoa"), SubResource("Resource_bbrc0"), SubResource("Resource_qitd0"), SubResource("Resource_csj0d"), SubResource("Resource_4ewnl"), SubResource("Resource_mvtdo"), SubResource("Resource_s7x6x"), SubResource("Resource_g6pkk"), SubResource("Resource_jf710"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+endSound = ExtResource("40_n2g8h")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1632320307]
 

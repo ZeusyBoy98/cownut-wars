@@ -7,9 +7,9 @@
 
 [resource]
 script = ExtResource("3_xhoje")
-health = 700.0
+health = 2800.0
 speed = 600.0
-sprinkles = 400
+sprinkles = 100
 damage = 4
 towerDamage = 75
 shoots = true

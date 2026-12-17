@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_smawx")
-health = 300.0
+health = 450.0
 speed = 50.0
-sprinkles = 50
+sprinkles = 30
 texture = ExtResource("2_smawx")
 metadata/_custom_type_script = "uid://mbdrqnrg4ara"

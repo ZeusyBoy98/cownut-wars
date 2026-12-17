@@ -1,12 +1,107 @@
 [gd_scene format=3 uid="uid://bgn1ipn057b7c"]
 
 [ext_resource type="Script" uid="uid://bi5ieous7ll52" path="res://scripts/menu.gd" id="1_o5qli"]
+[ext_resource type="AudioStream" uid="uid://6vnmgugx0mv7" path="res://assets/music/Silly Bean.wav" id="2_0wfyh"]
+[ext_resource type="AudioStream" uid="uid://ciyk0rp8wuji2" path="res://assets/SFX/glass_001.ogg" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dhe6lqarjh0fa" path="res://assets/tiles/grass.png" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c2ec8ymjtp1gp" path="res://assets/tiles/canyon.png" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bvani8nfos2xl" path="res://assets/tiles/path.png" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://videtxxd11n1" path="res://assets/tiles/canyonwall.png" id="7_o6xl0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgp6g"]
 bg_color = Color(0.46666667, 0.4392157, 1, 0.6627451)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sgp6g"]
 font_size = 64
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wkwbm"]
+texture = ExtResource("4_jyhfs")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_61u1e"]
+texture = ExtResource("4_jyhfs")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tbgi4"]
+load_path = "res://.godot/imported/grass.png-b4132c5d7806667eb15363d553aeeb45.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1la48"]
+texture = SubResource("CompressedTexture2D_tbgi4")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jyhfs"]
+texture = ExtResource("5_tbgi4")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tefeu"]
+load_path = "res://.godot/imported/canyon.png-ddd91b934c625fcbbddab0a77fe8366e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tefeu"]
+texture = SubResource("CompressedTexture2D_tefeu")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o6xl0"]
+load_path = "res://.godot/imported/canyon.png-ddd91b934c625fcbbddab0a77fe8366e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o6xl0"]
+texture = SubResource("CompressedTexture2D_o6xl0")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tipki"]
+texture = ExtResource("6_tefeu")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tipki"]
+load_path = "res://.godot/imported/canyon.png-ddd91b934c625fcbbddab0a77fe8366e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85g3d"]
+texture = SubResource("CompressedTexture2D_tipki")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_85g3d"]
+load_path = "res://.godot/imported/canyon.png-ddd91b934c625fcbbddab0a77fe8366e.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_choun"]
+texture = SubResource("CompressedTexture2D_85g3d")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ya4ey"]
+texture = ExtResource("7_o6xl0")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_choun"]
+load_path = "res://.godot/imported/canyonwall.png-c2d4dd33126af4146f20fec53a1b8c08.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eb6dy"]
+texture = SubResource("CompressedTexture2D_choun")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ya4ey"]
+load_path = "res://.godot/imported/canyonwall.png-c2d4dd33126af4146f20fec53a1b8c08.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trceg"]
+texture = SubResource("CompressedTexture2D_ya4ey")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5qli"]
 bg_color = Color(0.011764706, 0, 0.03137255, 0.95686275)
@@ -25,6 +120,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sgp6g")
 script = ExtResource("1_o5qli")
+music = ExtResource("2_0wfyh")
+buttonSound = ExtResource("3_sugp2")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=180655591]
 layout_mode = 1
@@ -46,19 +143,36 @@ text = "Cownut Wars"
 label_settings = SubResource("LabelSettings_sgp6g")
 horizontal_alignment = 1
 
-[node name="Play" type="Button" parent="MarginContainer/VBoxContainer" unique_id=664842743]
+[node name="Fields" type="Button" parent="MarginContainer/VBoxContainer" unique_id=664842743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "Play"
+theme_override_styles/normal = SubResource("StyleBoxTexture_wkwbm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_61u1e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1la48")
+text = "Fields (Easy)"
+
+[node name="Canyon" type="Button" parent="MarginContainer/VBoxContainer" unique_id=753074449]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_jyhfs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tefeu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_o6xl0")
+text = "Canyon (Hard)"
 
 [node name="Tutorial" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1748048210]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_tipki")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_85g3d")
+theme_override_styles/hover = SubResource("StyleBoxTexture_choun")
 text = "Tutorial"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=99422226]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_ya4ey")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eb6dy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_trceg")
 text = "Quit"
 
 [node name="Tutorial" type="Panel" parent="." unique_id=1042165107]
@@ -102,7 +216,8 @@ size_flags_vertical = 3
 
 [node name="Keybinds" type="Label" parent="Tutorial/VBoxContainer" unique_id=1648152069]
 layout_mode = 2
-text = "Use your mouse as normal, left click to select and place, and right click to cancel."
+text = "Use your mouse as normal, left click to select and place, and right click to cancel. 
+Use Q and E to rotate towers left or right."
 label_settings = SubResource("LabelSettings_o5qli")
 horizontal_alignment = 1
 
@@ -119,7 +234,8 @@ text = "Close"
 layout_mode = 2
 size_flags_vertical = 3
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Fields" to="." method="_on_fields_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Canyon" to="." method="_on_canyon_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Tutorial/VBoxContainer/Close" to="." method="_on_close_pressed"]

@@ -5,9 +5,9 @@
 
 [resource]
 script = ExtResource("1_di0n2")
-health = 2000.0
+health = 8000.0
 speed = 150.0
-sprinkles = 300
+sprinkles = 100
 damage = 5
 texture = ExtResource("2_di0n2")
 metadata/_custom_type_script = "uid://mbdrqnrg4ara"
