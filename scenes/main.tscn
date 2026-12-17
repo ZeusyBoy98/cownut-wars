@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://c2ec8ymjtp1gp" path="res://assets/tiles/canyon.png" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://bvani8nfos2xl" path="res://assets/tiles/path.png" id="6_tefeu"]
 [ext_resource type="Texture2D" uid="uid://videtxxd11n1" path="res://assets/tiles/canyonwall.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://bxpjjwg5c53k5" path="res://assets/tiles/canyonpath.png" id="7_tipki"]
+[ext_resource type="Script" uid="uid://b0hnvlgfrayo7" path="res://scripts/slider.gd" id="9_85g3d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgp6g"]
 bg_color = Color(0.46666667, 0.4392157, 1, 0.6627451)
@@ -80,6 +82,23 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_80i7q"]
+texture = ExtResource("7_tipki")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_okbcn"]
+texture = ExtResource("7_tipki")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_twdnx"]
+texture = ExtResource("7_tipki")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ya4ey"]
 texture = ExtResource("7_o6xl0")
 axis_stretch_horizontal = 1
@@ -110,6 +129,9 @@ bg_color = Color(0.011764706, 0, 0.03137255, 0.95686275)
 font_size = 64
 
 [sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_tipki"]
 font_size = 32
 
 [node name="Panel" type="Panel" unique_id=1635136085]
@@ -166,6 +188,14 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_tipki")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_85g3d")
 theme_override_styles/hover = SubResource("StyleBoxTexture_choun")
 text = "Tutorial"
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1910362029]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_80i7q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_okbcn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_twdnx")
+text = "Settings"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=99422226]
 layout_mode = 2
@@ -234,8 +264,90 @@ text = "Close"
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Settings" type="Panel" parent="." unique_id=972849355]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o5qli")
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings" unique_id=386323659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings/MarginContainer" unique_id=1124410807]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Settings/MarginContainer/VBoxContainer" unique_id=1012662479]
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="Settings/MarginContainer/VBoxContainer" unique_id=714062092]
+layout_mode = 2
+text = "Master"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 1
+
+[node name="Master" type="HSlider" parent="Settings/MarginContainer/VBoxContainer" unique_id=1884426563]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+script = ExtResource("9_85g3d")
+busName = "Master"
+
+[node name="MusicLabel" type="Label" parent="Settings/MarginContainer/VBoxContainer" unique_id=1643176208]
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 1
+
+[node name="Music" type="HSlider" parent="Settings/MarginContainer/VBoxContainer" unique_id=37931751]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+script = ExtResource("9_85g3d")
+busName = "Music"
+
+[node name="SFXLabel" type="Label" parent="Settings/MarginContainer/VBoxContainer" unique_id=7262150]
+layout_mode = 2
+text = "SFX"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 1
+
+[node name="SFX" type="HSlider" parent="Settings/MarginContainer/VBoxContainer" unique_id=1546779089]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+script = ExtResource("9_85g3d")
+busName = "SFX"
+
+[node name="Break" type="Control" parent="Settings/MarginContainer/VBoxContainer" unique_id=93968656]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Close" type="Button" parent="Settings/MarginContainer/VBoxContainer" unique_id=2086789265]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Close"
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Fields" to="." method="_on_fields_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Canyon" to="." method="_on_canyon_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Tutorial/VBoxContainer/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Settings/MarginContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]

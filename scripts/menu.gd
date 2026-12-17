@@ -18,10 +18,15 @@ func _on_tutorial_pressed() -> void:
 	Sfx.play(buttonSound)
 	$Tutorial.show()
 
+func _on_settings_pressed() -> void:
+	Sfx.play(buttonSound)
+	$Settings.show()
+
 func _on_quit_pressed() -> void:
 	Sfx.play(buttonSound)
 	get_tree().quit()
 
 func _on_close_pressed() -> void:
 	Sfx.play(buttonSound)
+	$Settings.hide()
 	$Tutorial.hide()
